@@ -1,0 +1,74 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --tierra-arena: #b78b62;
+  --cerros-aridos: #8b6247;
+  --polvo-claro: #c9b99b;
+  --concreto-calle: #56534d;
+  --amarillo-preventivo: #f2b705;
+  --naranja-alerta: #d97724;
+  --rojo-emergencia: #a92f27;
+
+  --surface-page: #f6f0e4;
+  --surface-card: #fffaf0;
+  --surface-muted: #ebe3d3;
+  --surface-postit: #fef3c7;
+  --surface-postit-border: #e7cb6d;
+  --ink-primary: #25211c;
+  --ink-secondary: #534c43;
+  --border-hairline: #d5c7ae;
+}
+
+.dark {
+  --surface-page: #24211d;
+  --surface-card: #302c26;
+  --surface-muted: #3b362f;
+  --surface-postit: #3d3522;
+  --surface-postit-border: #786024;
+  --ink-primary: #fbf4e4;
+  --ink-secondary: #d2c5ae;
+  --border-hairline: #4d463c;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 4.5rem;
+    font-family: "Source Sans 3", system-ui, -apple-system, sans-serif;
+    background-color: var(--surface-page);
+    color: var(--ink-primary);
+  }
+
+  h1,
+  h2,
+  blockquote.editorial-quote {
+    font-family: "Fraunces", Georgia, serif;
+    text-wrap: balance;
+  }
+
+  .font-mono-tabular {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.postit-note {
+  background-color: var(--surface-postit);
+  border: 1px solid var(--surface-postit-border);
+  box-shadow: 0 10px 24px -10px rgba(38, 27, 20, 0.22);
+}
+
+.dark .postit-note {
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.55);
+}
+
+.editorial-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

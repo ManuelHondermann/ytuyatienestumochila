@@ -1,0 +1,6 @@
+{
+  "name": "Mientras llega la ayuda · Jicamarca",
+  "description": "Webdocumental interactivo sobre los huaicos en Jicamarca (Anexo 22, El Valle), testimonios vecinales, videoteca categorizada, mochila de emergencia, videojuego 2D Escapa del Huaico y rutas de evacuación.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
