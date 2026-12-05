@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ExternalLink, MessageSquareQuote, Play, StickyNote } from 'lucide-react';
-import { VIDEOS } from '../data/webdocData';
+import { MEDIA_ASSETS, VIDEOS } from '../data/webdocData';
 import { BrigadaAvatar } from './BrigadaAvatar';
 
 const TESTIMONIAL_VIDEOS = VIDEOS.filter((v) => v.category === 'testimonios');
@@ -98,13 +98,28 @@ export const TestimonialsSection: React.FC = () => {
         </div>
 
         <div className="flex flex-col justify-between gap-5 lg:col-span-5">
-          <div className="editorial-card rounded-xl p-5">
-            <p className="font-mono-tabular text-xs font-semibold uppercase tracking-widest text-[#8B6247] dark:text-[#F2B705]">
-              Contexto del relato
-            </p>
-            <p className="mt-2 text-base leading-relaxed text-[var(--ink-secondary)]">
-              {current.description}
-            </p>
+          <div className="editorial-card overflow-hidden rounded-xl">
+            <div className="p-5">
+              <p className="font-mono-tabular text-xs font-semibold uppercase tracking-widest text-[#8B6247] dark:text-[#F2B705]">
+                Contexto del relato
+              </p>
+              <p className="mt-2 text-base leading-relaxed text-[var(--ink-secondary)]">
+                {current.description}
+              </p>
+            </div>
+            <div className="relative aspect-[16/9] w-full overflow-hidden border-t border-[var(--border-hairline)] bg-[#25211c]">
+              <img
+                src={MEDIA_ASSETS.cap2ContextPhoto}
+                alt="Registro visual de la comunidad en Jicamarca tras el descenso del huaico"
+                referrerPolicy="no-referrer"
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
+              <p className="absolute right-3 bottom-2.5 left-3 font-mono-tabular text-[11px] font-medium tracking-wide text-[#fbf4e4]">
+                Memoria fotográfica · Anexo 22, El Valle (Jicamarca)
+              </p>
+            </div>
           </div>
 
           {/* Post-it revealed after selecting testimonial */}
@@ -128,16 +143,6 @@ export const TestimonialsSection: React.FC = () => {
               Testimonios explorados: {Object.keys(unlockedIds).length} / {TESTIMONIAL_VIDEOS.length}
             </p>
           </div>
-
-          <a
-            href="https://youtube.com/@axelmiranda7063?si=Pj2XkYuoljs_QntP"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-between rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)] px-4 py-3 text-sm font-bold transition hover:border-[#D97724]"
-          >
-            <span>Canal completo de testimonios en YouTube (@axelmiranda7063)</span>
-            <ExternalLink className="h-4 w-4 shrink-0 text-[#D97724]" aria-hidden="true" />
-          </a>
         </div>
       </div>
     </div>

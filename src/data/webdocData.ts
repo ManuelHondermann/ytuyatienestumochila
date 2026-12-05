@@ -12,12 +12,17 @@ export interface VideoEntry {
   description: string;
   postItTitle: string;
   postItBody: string;
-  avatarPose: 'explicando' | 'pensando' | 'senalando-derecha' | 'senalando-izquierda' | 'aprobacion';
+  avatarPose:
+    | 'explicando'
+    | 'pensando'
+    | 'senalando-derecha'
+    | 'senalando-izquierda'
+    | 'aprobacion';
 }
 
 export interface ExternalResource {
   id: string;
-  category: 'canal' | 'drive' | 'prensa' | 'mapa';
+  category: 'drive' | 'prensa' | 'mapa';
   categoryLabel: string;
   title: string;
   description: string;
@@ -31,7 +36,18 @@ export interface PostItItem {
   title: string;
   body: string;
   highlights?: { label: string; value: string }[];
-  pose: 'saludando' | 'explicando' | 'pensando' | 'senalando-derecha' | 'senalando-izquierda' | 'aprobacion';
+  pose:
+    | 'saludando'
+    | 'explicando'
+    | 'pensando'
+    | 'senalando-derecha'
+    | 'senalando-izquierda'
+    | 'aprobacion';
+  photo?: {
+    src: string;
+    alt: string;
+    caption: string;
+  };
 }
 
 export interface GamePackItem {
@@ -40,11 +56,31 @@ export interface GamePackItem {
   shortName: string;
   essential: boolean;
   points: number;
-  weight: number; // 1 to 2 capacity units
+  weight: number;
   category: 'agua-alimentos' | 'salud' | 'herramientas' | 'documentos' | 'distractor';
   iconKey: string;
   tip: string;
 }
+
+export const MEDIA_ASSETS = {
+  heroBg: '/images/drive/6.jpg',
+  coverVideo: '/videos/portada.mp4',
+  finalVideo: '/videos/final.mp4',
+  cap1HeaderBg: '/images/drive/40.png',
+  cap1WelcomePhoto: '/images/drive/30.jpg',
+  cap2HeaderBg: '/images/drive/50.png',
+  cap2ContextPhoto: '/images/drive/9.jpg',
+  cap2PostItPhoto: '/images/drive/12.jpg',
+  cap3HeaderBg: '/images/drive/8.jpg',
+  cap4HeaderBg: '/images/drive/20.jpg',
+  gameLeftBg: '/images/drive/Jicamarca.jpg',
+  gameRightBg: '/images/drive/Mochila.jpeg',
+  cap5HeaderBg: '/images/drive/23.jpg',
+  routePhoto1: '/images/drive/Rutas1.jpg',
+  routePhoto2: '/images/drive/Rutas2.jpg',
+  archiveFeaturePhoto: '/images/drive/27.jpg',
+  cap5PostItPhoto: '/images/drive/5.jpg',
+} as const;
 
 export const CHAPTERS = [
   { id: 'inicio', code: '01', label: 'Introducción y huaico 2023' },
@@ -53,6 +89,9 @@ export const CHAPTERS = [
   { id: 'juego', code: '04', label: 'Escapa del huaico' },
   { id: 'rutas', code: '05', label: 'Rutas y videoteca' },
 ] as const;
+
+export const HERMES_SPECIALIST_INTRO =
+  'Estos videos abordarán la gestión de emergencias ante huaicos e inundaciones, destacando la evaluación de la infraestructura médica, los servicios básicos y la seguridad del personal de salud. Mediante la perspectiva del brigadista Hermes Rodríguez, se resalta la prevención comunitaria con simulacros de evacuación y el soporte psicológico necesario para la población.';
 
 export const VIDEOS: VideoEntry[] = [
   {
@@ -121,33 +160,87 @@ export const VIDEOS: VideoEntry[] = [
   },
   {
     id: 'mochila-especialista',
-    youtubeId: 'n6GW5NxBOrU',
-    url: 'https://youtu.be/n6GW5NxBOrU',
+    youtubeId: 'X0aa-ILJ5pQ',
+    url: 'https://youtu.be/X0aa-ILJ5pQ',
     category: 'especialista',
     categoryLabel: 'Especialista y Mochila',
     orderLabel: 'Guía práctica',
     title: 'Cómo armar tu mochila de emergencia paso a paso',
     question: '¿Qué debe contener la mochila familiar para las primeras 24 a 72 horas?',
     description:
-      'Guía audiovisual del equipo con la clasificación de elementos esenciales: botiquín, documentos protegidos, agua, alimentos no perecibles y herramientas de comunicación.',
+      'Guía audiovisual actualizada con la clasificación de elementos esenciales: botiquín, documentos protegidos, agua, alimentos no perecibles y herramientas de comunicación.',
     postItTitle: 'Mochila + Caja de reserva',
     postItBody:
       'La mochila cubre las primeras 24 horas durante la evacuación; la caja de reserva permanece en un punto seguro para sostener a la familia del segundo al cuarto día.',
     avatarPose: 'senalando-izquierda',
   },
+  {
+    id: 'hermes-1',
+    youtubeId: 'aip-h00Dbwc',
+    url: 'https://youtu.be/aip-h00Dbwc',
+    category: 'especialista',
+    categoryLabel: 'Especialista · Hermes Rodríguez',
+    orderLabel: 'Especialista 01',
+    title: 'Evaluación de infraestructura médica y servicios básicos ante huaicos',
+    question: '¿Cómo responde un establecimiento de salud cuando colapsan agua y accesos?',
+    description:
+      'El brigadista Hermes Rodríguez analiza las vulnerabilidades de la infraestructura médica, los suministros críticos y la continuidad de atención en emergencias.',
+    postItTitle: 'Servicios básicos en emergencia',
+    postItBody:
+      'Garantizar reservas de agua limpia, energía autónoma y acceso despejado en centros de salud sostiene la atención primaria tras el impacto.',
+    avatarPose: 'explicando',
+  },
+  {
+    id: 'hermes-2',
+    youtubeId: 'OqqlmSgdgCY',
+    url: 'https://youtu.be/OqqlmSgdgCY',
+    category: 'especialista',
+    categoryLabel: 'Especialista · Hermes Rodríguez',
+    orderLabel: 'Especialista 02',
+    title: 'Seguridad del personal de salud y protocolos de primera respuesta',
+    question: '¿Qué medidas protegen al personal y a las brigadas durante un descenso de quebrada?',
+    description:
+      'Criterios operativos para resguardar a brigadistas y personal asistencial antes de intervenir en zonas expuestas a deslizamientos.',
+    postItTitle: 'Seguridad operativa primero',
+    postItBody:
+      'Ninguna brigada puede asistir con eficacia si no asegura primero su perímetro, equipo de protección y comunicación directa con puestos de mando.',
+    avatarPose: 'senalando-derecha',
+  },
+  {
+    id: 'hermes-3',
+    youtubeId: 'St0QQYULtkc',
+    url: 'https://youtu.be/St0QQYULtkc',
+    category: 'especialista',
+    categoryLabel: 'Especialista · Hermes Rodríguez',
+    orderLabel: 'Especialista 03',
+    title: 'Prevención comunitaria y simulacros de evacuación en quebradas',
+    question: '¿Por qué los simulacros vecinales reducen los tiempos de evacuación real?',
+    description:
+      'Hermes Rodríguez explica cómo organizar simulacros en laderas y definir rutas seguras con participación activa de cada manzana.',
+    postItTitle: 'Simulacros vecinales',
+    postItBody:
+      'Practicar la ruta cuesta arriba con familias, niños y adultos mayores elimina dudas cuando suena la alarma real.',
+    avatarPose: 'aprobacion',
+  },
+  {
+    id: 'hermes-4',
+    youtubeId: 'ilZI0SklwZY',
+    url: 'https://youtu.be/ilZI0SklwZY',
+    category: 'especialista',
+    categoryLabel: 'Especialista · Hermes Rodríguez',
+    orderLabel: 'Especialista 04',
+    title: 'Soporte psicológico comunitario tras inundaciones y pérdidas',
+    question: '¿Cómo acompañar emocionalmente a las familias damnificadas en los días posteriores?',
+    description:
+      'Claves sobre primeros auxilios psicológicos, contención en crisis y reconstrucción del tejido comunitario después del paso del huaico.',
+    postItTitle: 'Contención y acompañamiento',
+    postItBody:
+      'La recuperación tras un desastre también exige escucha activa, rutinas seguras para niñas y niños, y redes de apoyo mutuo.',
+    avatarPose: 'pensando',
+  },
 ];
 
 export const EXTERNAL_RESOURCES: ExternalResource[] = [
-  {
-    id: 'youtube-channel',
-    category: 'canal',
-    categoryLabel: 'Canal de YouTube',
-    title: 'Canal de testimonios · Axel Miranda',
-    description:
-      'Repositorio completo de entrevistas y registros audiovisuales de testimonios vecinales en YouTube.',
-    url: 'https://youtube.com/@axelmiranda7063?si=Pj2XkYuoljs_QntP',
-    actionLabel: 'Abrir canal en YouTube',
-  },
   {
     id: 'drive-contenido',
     category: 'drive',
@@ -194,7 +287,7 @@ export const CHAPTER_POSTITS = {
   cap1Sjl: {
     id: 'cap1-sjl',
     kicker: 'Dato distrital · CENEPRED',
-    title: 'San Juan de Lurigancho: una población expuesta al riesgo',
+    title: 'San Antonio de Chaclla: una población expuesta al riesgo',
     body: 'La vulnerabilidad no es uniforme. Según el escenario de riesgo por inundaciones y aniegos recopilado por el equipo, más de un cuarto de millón de personas habita zonas con distinto nivel de exposición.',
     highlights: [
       { label: 'Población total aproximada', value: '1 125 000 hab.' },
@@ -214,6 +307,11 @@ export const CHAPTER_POSTITS = {
       { label: 'Personas damnificadas', value: 'Más de 3 500' },
     ],
     pose: 'pensando',
+    photo: {
+      src: '/images/drive/12.jpg',
+      alt: 'Registro fotográfico de calles y viviendas afectadas tras el huaico en Anexo 22, Jicamarca',
+      caption: 'Archivo de campo · Sector El Valle tras el descenso de la quebrada.',
+    },
   } satisfies PostItItem,
   cap3List: [
     {
@@ -272,6 +370,11 @@ export const CHAPTER_POSTITS = {
       { label: 'Hasta Jul 2027', value: 'Posible cierre del evento' },
     ],
     pose: 'senalando-derecha',
+    photo: {
+      src: '/images/drive/5.jpg',
+      alt: 'Vista de quebrada y sacos de contención en Jicamarca ante futuras temporadas de lluvias',
+      caption: 'Vigilancia territorial · Laderas y quebradas de Jicamarca.',
+    },
   } satisfies PostItItem,
 };
 
@@ -408,7 +511,6 @@ export const GAME_ITEMS: GamePackItem[] = [
     iconKey: 'sparkles',
     tip: 'Gel desinfectante, papel y toallitas para prevenir infecciones.',
   },
-  // Distractors (waste weight & subtract points)
   {
     id: 'juguete',
     name: 'Juguete de plástico grande',

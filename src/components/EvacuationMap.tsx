@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Compass, ExternalLink, MapPin, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { Camera, Compass, ExternalLink, MapPin, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { MEDIA_ASSETS } from '../data/webdocData';
 
 interface MapPoint {
   id: string;
@@ -8,6 +9,7 @@ interface MapPoint {
   x: number;
   y: number;
   description: string;
+  primaryRouteImg?: string;
 }
 
 const MAP_POINTS: MapPoint[] = [
@@ -18,6 +20,7 @@ const MAP_POINTS: MapPoint[] = [
     x: 112,
     y: 78,
     description: 'Terreno elevado fuera del eje de la quebrada. Punto de encuentro vecinal prioritario.',
+    primaryRouteImg: MEDIA_ASSETS.routePhoto1,
   },
   {
     id: 'punto-alto-este',
@@ -26,6 +29,7 @@ const MAP_POINTS: MapPoint[] = [
     x: 505,
     y: 92,
     description: 'Cota superior alejada de las calles inundables. Espacio abierto para reagrupamiento.',
+    primaryRouteImg: MEDIA_ASSETS.routePhoto2,
   },
   {
     id: 'centro-salud',
@@ -45,10 +49,32 @@ const MAP_POINTS: MapPoint[] = [
   },
 ];
 
+const ROUTE_PHOTOS = [
+  {
+    id: 'ruta-1',
+    pointId: 'punto-alto-norte',
+    src: MEDIA_ASSETS.routePhoto1,
+    title: 'Ruta 01 · Subida hacia Zona Segura Alta (Sector Norte)',
+    alt: 'Fotografía de la ruta de evacuación 1 hacia zona segura alta en Jicamarca',
+  },
+  {
+    id: 'ruta-2',
+    pointId: 'punto-alto-este',
+    src: MEDIA_ASSETS.routePhoto2,
+    title: 'Ruta 02 · Subida hacia Mirador Seguro (Ladera Este)',
+    alt: 'Fotografía de la ruta de evacuación 2 hacia ladera elevada en Jicamarca',
+  },
+];
+
 export const EvacuationMap: React.FC = () => {
   const [showRoutes, setShowRoutes] = useState(true);
   const [showRiskZone, setShowRiskZone] = useState(true);
   const [selectedPoint, setSelectedPoint] = useState<MapPoint>(MAP_POINTS[0]);
+
+  const orderedRoutePhotos =
+    selectedPoint.id === 'punto-alto-este'
+      ? [ROUTE_PHOTOS[1], ROUTE_PHOTOS[0]]
+      : ROUTE_PHOTOS;
 
   return (
     <div className="editorial-card overflow-hidden rounded-xl shadow-xs">
@@ -102,7 +128,7 @@ export const EvacuationMap: React.FC = () => {
             <path d="M390 0 L640 0 L640 165 Q510 55 390 120 Z" fill="#C9B99B" opacity="0.7" />
             <path d="M445 0 L640 0 L640 120 Q535 35 445 85 Z" fill="#8B6247" opacity="0.45" />
 
-            {/* Urban grid (streets & blocks) */}
+            {/* Urban grid */}
             <g stroke="#56534D" strokeOpacity="0.28" strokeWidth="1.5">
               <line x1="70" y1="210" x2="580" y2="210" />
               <line x1="60" y1="260" x2="590" y2="260" />
@@ -143,7 +169,7 @@ export const EvacuationMap: React.FC = () => {
               </g>
             )}
 
-            {/* Safe uphill evacuation routes (away from quebrada) */}
+            {/* Safe uphill evacuation routes */}
             {showRoutes && (
               <g>
                 <path
@@ -251,20 +277,31 @@ export const EvacuationMap: React.FC = () => {
                 Explorar puntos del sector:
               </p>
               <div className="flex flex-col gap-1.5">
-                {MAP_POINTS.map((pt) => (
-                  <button
-                    key={pt.id}
-                    type="button"
-                    onClick={() => setSelectedPoint(pt)}
-                    className={`rounded-md px-3 py-1.5 text-left text-xs font-semibold transition ${
-                      selectedPoint.id === pt.id
-                        ? 'bg-[#F2B705] text-[#25211c]'
-                        : 'bg-[var(--surface-muted)] text-[var(--ink-primary)] hover:opacity-85'
-                    }`}
-                  >
-                    {pt.title}
-                  </button>
-                ))}
+                {MAP_POINTS.map((pt) => {
+                  const isSafe = pt.type === 'safe';
+                  const isActive = selectedPoint.id === pt.id;
+                  return (
+                    <button
+                      key={pt.id}
+                      type="button"
+                      onClick={() => setSelectedPoint(pt)}
+                      className={`flex items-center justify-between gap-2 rounded-md px-3 py-2 text-left text-xs font-semibold transition ${
+                        isActive
+                          ? isSafe
+                            ? 'bg-emerald-700 text-white ring-2 ring-[#F2B705]/80'
+                            : 'bg-[#F2B705] text-[#25211c]'
+                          : isSafe
+                          ? 'border border-emerald-700/35 bg-emerald-700/12 text-emerald-950 hover:bg-emerald-700/20 dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:text-emerald-100'
+                          : 'bg-[var(--surface-muted)] text-[var(--ink-primary)] hover:opacity-85'
+                      }`}
+                    >
+                      <span>{pt.title}</span>
+                      {isSafe && (
+                        <Camera className="h-3.5 w-3.5 shrink-0 opacity-85" aria-hidden="true" />
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -280,6 +317,55 @@ export const EvacuationMap: React.FC = () => {
           </a>
         </div>
       </div>
+
+      {/* Safe Route Field Photos revealed when safe zones are active */}
+      {selectedPoint.type === 'safe' && (
+        <div className="border-t border-[var(--border-hairline)] bg-[var(--surface-muted)]/60 p-5">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Camera className="h-4 w-4 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
+              <span className="font-mono-tabular text-xs font-bold uppercase tracking-widest text-emerald-800 dark:text-emerald-300">
+                Registro visual de rutas hacia zonas seguras
+              </span>
+            </div>
+            <span className="text-xs text-[var(--ink-secondary)]">
+              Rutas verificadas fuera del eje de quebrada
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {orderedRoutePhotos.map((photo) => {
+              const highlighted = photo.pointId === selectedPoint.id;
+              return (
+                <figure
+                  key={photo.id}
+                  className={`overflow-hidden rounded-xl border bg-[#25211c] transition ${
+                    highlighted
+                      ? 'border-emerald-600 ring-2 ring-emerald-500/40 shadow-md'
+                      : 'border-[var(--border-hairline)] opacity-90'
+                  }`}
+                >
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                    className="aspect-[16/10] w-full object-cover"
+                  />
+                  <figcaption className="flex items-center justify-between gap-2 px-3.5 py-2.5 text-xs font-semibold text-[#fbf4e4]">
+                    <span>{photo.title}</span>
+                    {highlighted && (
+                      <span className="font-mono-tabular text-[10px] uppercase tracking-widest text-[#F2B705]">
+                        Ruta activa
+                      </span>
+                    )}
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </div>
   );
 };

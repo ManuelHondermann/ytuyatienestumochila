@@ -17,7 +17,7 @@ import {
   XCircle,
   Zap,
 } from 'lucide-react';
-import { GAME_ITEMS, GamePackItem } from '../data/webdocData';
+import { GAME_ITEMS, GamePackItem, MEDIA_ASSETS } from '../data/webdocData';
 
 type GamePhase = 'TITLE_MENU' | 'PHASE_1_PACK' | 'TRANSITION' | 'PHASE_2_EVACUATE' | 'SUMMARY';
 
@@ -630,59 +630,77 @@ export const EscapeHuaicoGame: React.FC = () => {
 
       {/* TITLE MENU */}
       {phase === 'TITLE_MENU' && (
-        <div className="grid grid-cols-1 gap-6 p-6 md:grid-cols-12 md:p-8">
-          <div className="space-y-4 md:col-span-7">
-            <p className="font-mono-tabular text-xs font-bold uppercase tracking-widest text-[#D97724]">
-              Entrenamiento interactivo · Anexo 22, Jicamarca
-            </p>
-            <h4 className="text-3xl font-bold leading-tight">
-              ¿Qué metes en la mochila cuando solo tienes 60 segundos?
-            </h4>
-            <p className="text-base leading-relaxed text-[var(--ink-secondary)]">
-              En la <strong>Fase 1</strong> te encuentras en el patio de tu vivienda en Jicamarca.
-              Selecciona o arrastra hasta <strong>{MAX_BACKPACK_SLOTS} artículos</strong> esenciales antes de que suene la alerta.
-              En la <strong>Fase 2</strong> saldrás a la calle en pendiente para esquivar escombros y subir hacia la <strong>Zona Segura</strong> lejos de la quebrada.
-            </p>
+        <div className="grid grid-cols-1 gap-6 p-5 md:grid-cols-12 md:p-7">
+          <div className="relative overflow-hidden rounded-xl border border-[var(--border-hairline)] p-6 md:col-span-7">
+            <img
+              src={MEDIA_ASSETS.gameLeftBg}
+              alt=""
+              aria-hidden="true"
+              referrerPolicy="no-referrer"
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25 dark:opacity-20"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#fffaf0]/92 via-[#fffaf0]/84 to-[#f6f0e4]/78 dark:from-[#26221d]/92 dark:via-[#26221d]/85 dark:to-[#1b1815]/82"
+            />
+            <div className="relative z-10 space-y-4">
+              <p className="font-mono-tabular text-xs font-bold uppercase tracking-widest text-[#D97724]">
+                Entrenamiento interactivo · Anexo 22, Jicamarca
+              </p>
+              <h4 className="text-3xl font-bold leading-tight">
+                ¿Qué metes en la mochila cuando solo tienes 60 segundos?
+              </h4>
+              <p className="text-base leading-relaxed text-[var(--ink-secondary)]">
+                En la <strong>Fase 1</strong> te encuentras en el patio de tu vivienda en Jicamarca.
+                Selecciona o arrastra hasta <strong>{MAX_BACKPACK_SLOTS} artículos</strong> esenciales antes de que suene la alerta.
+                En la <strong>Fase 2</strong> saldrás a la calle en pendiente para esquivar escombros y subir hacia la <strong>Zona Segura</strong> lejos de la quebrada.
+              </p>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-muted)] p-3.5">
-                <p className="font-mono-tabular text-xs font-bold uppercase tracking-wider text-[#8B6247] dark:text-[#F2B705]">
-                  Controles PC
-                </p>
-                <p className="mt-1 text-sm">
-                  <strong>W A S D</strong> o Flechas para cambiar de carril · <strong>Mayús</strong> para correr · <strong>Espacio</strong> para saltar.
-                </p>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)]/90 p-3.5 backdrop-blur-xs">
+                  <p className="font-mono-tabular text-xs font-bold uppercase tracking-wider text-[#8B6247] dark:text-[#F2B705]">
+                    Controles PC
+                  </p>
+                  <p className="mt-1 text-sm">
+                    <strong>W A S D</strong> o Flechas para cambiar de carril · <strong>Mayús</strong> para correr · <strong>Espacio</strong> para saltar.
+                  </p>
+                </div>
+                <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-card)]/90 p-3.5 backdrop-blur-xs">
+                  <p className="font-mono-tabular text-xs font-bold uppercase tracking-wider text-[#8B6247] dark:text-[#F2B705]">
+                    Controles Móvil
+                  </p>
+                  <p className="mt-1 text-sm">
+                    Botones táctiles de dirección, salto y carrera integrados debajo del escenario.
+                  </p>
+                </div>
               </div>
-              <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--surface-muted)] p-3.5">
-                <p className="font-mono-tabular text-xs font-bold uppercase tracking-wider text-[#8B6247] dark:text-[#F2B705]">
-                  Controles Móvil
-                </p>
-                <p className="mt-1 text-sm">
-                  Botones táctiles de dirección, salto y carrera integrados debajo del escenario.
-                </p>
-              </div>
+
+              <button
+                type="button"
+                onClick={startGame}
+                className="inline-flex items-center gap-2 rounded-md bg-[#F2B705] px-6 py-3 text-base font-bold text-[#25211c] shadow-sm transition hover:bg-[#e0a904]"
+              >
+                <Play className="h-5 w-5" aria-hidden="true" />
+                <span>Comenzar simulación (Fase 1)</span>
+              </button>
             </div>
-
-            <button
-              type="button"
-              onClick={startGame}
-              className="inline-flex items-center gap-2 rounded-md bg-[#F2B705] px-6 py-3 text-base font-bold text-[#25211c] shadow-xs transition hover:bg-[#e0a904]"
-            >
-              <Play className="h-5 w-5" aria-hidden="true" />
-              <span>Comenzar simulación (Fase 1)</span>
-            </button>
           </div>
 
-          <div className="flex flex-col justify-between rounded-xl border border-[var(--border-hairline)] bg-[#3d3128] p-5 text-[#fbf4e4] md:col-span-5">
-            <div className="space-y-2">
+          <div
+            className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/15 bg-[#1e1915] bg-cover bg-center p-6 text-[#fbf4e4] shadow-md md:col-span-5"
+            style={{
+              backgroundImage: `linear-gradient(160deg, rgba(22, 17, 14, 0.84) 0%, rgba(28, 22, 18, 0.92) 100%), url('${MEDIA_ASSETS.gameRightBg}')`,
+            }}
+          >
+            <div className="relative z-10 space-y-2">
               <span className="font-mono-tabular text-xs font-bold uppercase tracking-widest text-[#F2B705]">
                 Regla clave de seguridad
               </span>
-              <p className="text-lg font-bold leading-snug">
+              <p className="text-lg font-bold leading-snug text-white">
                 Evacua siempre hacia zonas altas y nunca cruces el eje de la quebrada.
               </p>
             </div>
-            <div className="mt-6 space-y-2 border-t border-white/15 pt-4 text-sm text-[#e7d8bf]">
+            <div className="relative z-10 mt-6 space-y-2 border-t border-white/20 pt-4 text-sm text-[#efe6d6]">
               <p>• 12 artículos esenciales suman puntos clave.</p>
               <p>• 5 objetos distractores restan puntos y ocupan espacio vital.</p>
               <p>• Con cualquier puntuación pasarás a la evacuación.</p>

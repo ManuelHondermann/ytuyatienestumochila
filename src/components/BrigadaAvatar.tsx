@@ -227,13 +227,15 @@ export const PostItCompanion: React.FC<PostItCompanionProps> = ({
   item,
   align = 'left',
 }) => {
+  const hasPhoto = Boolean(item.photo);
+
   return (
     <motion.aside
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.4, ease: 'easeOut' }}
-      className="postit-note relative rounded-lg p-5 sm:p-6"
+      transition={{ duration: 0.45, ease: 'easeOut' }}
+      className="postit-note relative rounded-xl p-5 sm:p-6"
     >
       {/* Masking tape visual detail */}
       <div
@@ -241,42 +243,92 @@ export const PostItCompanion: React.FC<PostItCompanionProps> = ({
         className="mx-auto -mt-8 mb-3 h-4 w-20 rotate-1 rounded-xs bg-[#e5d2a4]/90 shadow-xs dark:bg-[#8a7542]/80"
       />
 
-      <div
-        className={`flex flex-col gap-4 sm:items-center ${
-          align === 'right' ? 'sm:flex-row-reverse' : 'sm:flex-row'
-        }`}
-      >
-        <div className="flex justify-center sm:shrink-0">
-          <BrigadaAvatar pose={item.pose} size="sm" />
-        </div>
+      {hasPhoto && item.photo ? (
+        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-start lg:col-span-7">
+            <div className="flex justify-center sm:shrink-0">
+              <BrigadaAvatar pose={item.pose} size="sm" />
+            </div>
 
-        <div className="min-w-0 flex-1 space-y-2">
-          <p className="font-mono-tabular text-xs font-semibold uppercase tracking-widest text-[#8B6247] dark:text-[#F2B705]">
-            {item.kicker}
-          </p>
-          <h4 className="text-xl font-bold leading-snug text-[#25211c] dark:text-[#fbf4e4]">
-            {item.title}
-          </h4>
-          <p className="text-base leading-relaxed text-[#463f37] dark:text-[#e4d7be]">
-            {item.body}
-          </p>
+            <div className="min-w-0 flex-1 space-y-2">
+              <p className="font-mono-tabular text-xs font-semibold uppercase tracking-widest text-[#8B6247] dark:text-[#F2B705]">
+                {item.kicker}
+              </p>
+              <h4 className="text-xl font-bold leading-snug text-[#25211c] dark:text-[#fbf4e4]">
+                {item.title}
+              </h4>
+              <p className="text-base leading-relaxed text-[#463f37] dark:text-[#e4d7be]">
+                {item.body}
+              </p>
 
-          {item.highlights && item.highlights.length > 0 && (
-            <dl className="mt-3 grid grid-cols-1 gap-2 border-t border-[#e0c76b]/70 pt-3 sm:grid-cols-2 dark:border-[#6e5a23]">
-              {item.highlights.map((h) => (
-                <div key={h.label} className="flex flex-col">
-                  <dt className="text-xs uppercase tracking-wider text-[#6e5e49] dark:text-[#c9b99b]">
-                    {h.label}
-                  </dt>
-                  <dd className="font-mono-tabular text-base font-bold text-[#25211c] dark:text-[#F2B705]">
-                    {h.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          )}
+              {item.highlights && item.highlights.length > 0 && (
+                <dl className="mt-3 grid grid-cols-1 gap-2 border-t border-[#e0c76b]/70 pt-3 sm:grid-cols-2 dark:border-[#6e5a23]">
+                  {item.highlights.map((h) => (
+                    <div key={h.label} className="flex flex-col">
+                      <dt className="text-xs uppercase tracking-wider text-[#6e5e49] dark:text-[#c9b99b]">
+                        {h.label}
+                      </dt>
+                      <dd className="font-mono-tabular text-base font-bold text-[#25211c] dark:text-[#F2B705]">
+                        {h.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+            </div>
+          </div>
+
+          <figure className="overflow-hidden rounded-lg border border-[#d5ba5d]/70 bg-[#25211c] shadow-md lg:col-span-5 dark:border-[#786024]">
+            <img
+              src={item.photo.src}
+              alt={item.photo.alt}
+              referrerPolicy="no-referrer"
+              loading="lazy"
+              className="aspect-[4/3] w-full object-cover"
+            />
+            <figcaption className="bg-[#25211c]/95 px-3 py-2 font-mono-tabular text-[11px] text-[#e5dbc8]">
+              {item.photo.caption}
+            </figcaption>
+          </figure>
         </div>
-      </div>
+      ) : (
+        <div
+          className={`flex flex-col gap-4 sm:items-center ${
+            align === 'right' ? 'sm:flex-row-reverse' : 'sm:flex-row'
+          }`}
+        >
+          <div className="flex justify-center sm:shrink-0">
+            <BrigadaAvatar pose={item.pose} size="sm" />
+          </div>
+
+          <div className="min-w-0 flex-1 space-y-2">
+            <p className="font-mono-tabular text-xs font-semibold uppercase tracking-widest text-[#8B6247] dark:text-[#F2B705]">
+              {item.kicker}
+            </p>
+            <h4 className="text-xl font-bold leading-snug text-[#25211c] dark:text-[#fbf4e4]">
+              {item.title}
+            </h4>
+            <p className="text-base leading-relaxed text-[#463f37] dark:text-[#e4d7be]">
+              {item.body}
+            </p>
+
+            {item.highlights && item.highlights.length > 0 && (
+              <dl className="mt-3 grid grid-cols-1 gap-2 border-t border-[#e0c76b]/70 pt-3 sm:grid-cols-2 dark:border-[#6e5a23]">
+                {item.highlights.map((h) => (
+                  <div key={h.label} className="flex flex-col">
+                    <dt className="text-xs uppercase tracking-wider text-[#6e5e49] dark:text-[#c9b99b]">
+                      {h.label}
+                    </dt>
+                    <dd className="font-mono-tabular text-base font-bold text-[#25211c] dark:text-[#F2B705]">
+                      {h.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
+        </div>
+      )}
     </motion.aside>
   );
 };

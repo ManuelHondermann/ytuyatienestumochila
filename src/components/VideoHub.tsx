@@ -7,9 +7,14 @@ import {
   Newspaper,
   Play,
   Search,
-  Youtube,
 } from 'lucide-react';
-import { EXTERNAL_RESOURCES, VIDEOS, VideoCategory, VideoEntry } from '../data/webdocData';
+import {
+  EXTERNAL_RESOURCES,
+  MEDIA_ASSETS,
+  VIDEOS,
+  VideoCategory,
+  VideoEntry,
+} from '../data/webdocData';
 
 type FilterTab = 'todos' | VideoCategory | 'archivos';
 
@@ -66,7 +71,6 @@ export const VideoHub: React.FC = () => {
   ];
 
   const getResourceIcon = (cat: string) => {
-    if (cat === 'canal') return <Youtube className="h-4 w-4 text-[#A92F27]" aria-hidden="true" />;
     if (cat === 'drive') return <FolderOpen className="h-4 w-4 text-[#D97724]" aria-hidden="true" />;
     if (cat === 'prensa') return <Newspaper className="h-4 w-4 text-[#8B6247]" aria-hidden="true" />;
     return <MapPin className="h-4 w-4 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />;
@@ -197,11 +201,11 @@ export const VideoHub: React.FC = () => {
         </div>
       )}
 
-      {/* Drive, YouTube Channel, Press & Map Resources */}
+      {/* Drive, Press, Map Resources + Archive Photo */}
       {filteredResources.length > 0 && (
         <div className="space-y-3">
           <h4 className="font-mono-tabular text-xs font-bold uppercase tracking-widest text-[var(--ink-secondary)]">
-            Carpetas Drive, canal de YouTube, prensa y ubicación ({filteredResources.length})
+            Carpetas Drive, prensa y ubicación ({filteredResources.length})
           </h4>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {filteredResources.map((res) => (
@@ -233,6 +237,28 @@ export const VideoHub: React.FC = () => {
                 </div>
               </a>
             ))}
+
+            {/* 27.jpg Documentary Field Frame */}
+            <figure className="relative overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[#25211c] shadow-sm md:col-span-2 lg:col-span-2">
+              <img
+                src={MEDIA_ASSETS.archiveFeaturePhoto}
+                alt="Registro documental del territorio en Jicamarca, San Antonio de Chaclla"
+                referrerPolicy="no-referrer"
+                loading="lazy"
+                className="h-full max-h-[260px] w-full object-cover"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+              <figcaption className="absolute right-4 bottom-3 left-4 flex flex-wrap items-end justify-between gap-2 text-[#fbf4e4]">
+                <div>
+                  <span className="font-mono-tabular text-[11px] font-bold uppercase tracking-widest text-[#F2B705]">
+                    Archivo documental · Campo
+                  </span>
+                  <p className="text-sm font-semibold">
+                    Recorrido territorial y memoria vecinal en Anexo 22, El Valle.
+                  </p>
+                </div>
+              </figcaption>
+            </figure>
           </div>
         </div>
       )}
