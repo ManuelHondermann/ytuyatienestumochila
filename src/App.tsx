@@ -759,10 +759,6 @@ export default function App() {
                   />
                 </div>
 
-                <blockquote className="editorial-quote mx-auto max-w-2xl pt-2 text-2xl italic leading-snug text-[#e7d9c2] sm:text-3xl">
-                  «El agua pasó. Para las familias, la espera continuó.»
-                </blockquote>
-
                 <div className="pt-2">
                   <a
                     href="#inicio"
