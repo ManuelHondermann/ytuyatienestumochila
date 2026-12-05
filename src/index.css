@@ -81,6 +81,19 @@
   box-shadow: 0 22px 46px -18px rgba(20, 14, 10, 0.48);
 }
 
+.editorial-banner-bleed {
+  position: relative;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+}
+
+.editorial-sidebar-grain {
+  background-color: #211c18;
+  background-image: radial-gradient(rgba(251, 244, 228, 0.045) 1px, transparent 0);
+  background-size: 18px 18px;
+}
+
 .editorial-texture-grain {
   background-image: radial-gradient(rgba(37, 33, 28, 0.045) 1px, transparent 0);
   background-size: 20px 20px;

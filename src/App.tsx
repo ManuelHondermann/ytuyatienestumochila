@@ -7,11 +7,14 @@ import {
   FileText,
   Film,
   HeartPulse,
+  Home,
+  MapPin,
   Moon,
   Play,
   ShieldAlert,
   Stethoscope,
   Sun,
+  Users,
   Utensils,
 } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -37,6 +40,7 @@ interface ChapterBannerProps {
   emphasisWord?: string;
   subtitle: string;
   bgImage: string;
+  children?: React.ReactNode;
 }
 
 const ChapterBanner: React.FC<ChapterBannerProps> = ({
@@ -45,34 +49,39 @@ const ChapterBanner: React.FC<ChapterBannerProps> = ({
   emphasisWord,
   subtitle,
   bgImage,
+  children,
 }) => {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
+      viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.5, ease: 'easeOut' }}
-      className="editorial-banner rounded-2xl px-6 py-10 text-[#fbf4e4] sm:px-10 sm:py-14"
+      className="editorial-banner-bleed border-y border-white/10 px-6 py-12 text-[#fbf4e4] sm:px-10 sm:py-16 lg:px-16 lg:py-20"
       style={{
-        backgroundImage: `linear-gradient(100deg, rgba(16, 12, 9, 0.92) 0%, rgba(22, 16, 12, 0.78) 56%, rgba(18, 13, 10, 0.48) 100%), url('${bgImage}')`,
+        backgroundImage: `linear-gradient(92deg, rgba(16, 12, 9, 0.94) 0%, rgba(20, 15, 11, 0.78) 48%, rgba(16, 12, 9, 0.34) 100%), url('${bgImage}')`,
       }}
     >
-      <div className="relative z-10 max-w-3xl space-y-3.5">
-        <div className="flex items-center gap-3">
-          <span aria-hidden="true" className="h-[1.5px] w-7 bg-[#F2B705]" />
-          <p className="font-mono-tabular text-xs font-bold uppercase tracking-widest text-[#F2B705]">
-            {kicker}
+      <div className="relative z-10 mx-auto max-w-[1220px]">
+        <div className="max-w-3xl space-y-4">
+          <div className="flex items-center gap-3">
+            <span aria-hidden="true" className="h-[1.5px] w-7 bg-[#F2B705]" />
+            <p className="font-mono-tabular text-xs font-bold uppercase tracking-widest text-[#F2B705]">
+              {kicker}
+            </p>
+          </div>
+          <h2 className="text-3xl font-bold leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-[3.35rem]">
+            {title}{' '}
+            {emphasisWord && (
+              <em className="font-semibold italic text-[#F2B705]">{emphasisWord}</em>
+            )}
+          </h2>
+          <p className="max-w-2xl text-base leading-relaxed text-[#efe6d6] sm:text-lg">
+            {subtitle}
           </p>
         </div>
-        <h2 className="text-3xl font-bold leading-[1.06] tracking-tight text-white sm:text-5xl">
-          {title}{' '}
-          {emphasisWord && (
-            <em className="font-semibold italic text-[#F2B705]">{emphasisWord}</em>
-          )}
-        </h2>
-        <p className="max-w-2xl text-base leading-relaxed text-[#efe6d6] sm:text-lg">
-          {subtitle}
-        </p>
+
+        {children}
       </div>
     </motion.div>
   );
@@ -162,8 +171,8 @@ export default function App() {
       />
 
       {/* Top Sticky Header */}
-      <header className="sticky top-0 z-40 border-b border-[#D97724]/50 bg-[#211d18]/95 text-[#fbf4e4] backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1500px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <header className="sticky top-0 z-40 border-b border-[#F2B705]/70 bg-[#1d1915]/98 text-[#fbf4e4] backdrop-blur-md">
+        <div className="flex w-full items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <a href="#inicio" className="flex items-center gap-2.5 text-left">
             <span className="text-lg font-black tracking-tight text-[#F2B705] sm:text-2xl">
               ¡PREPÁRATE ANTE HUAICOS!
@@ -173,9 +182,9 @@ export default function App() {
           <div className="flex items-center gap-2 sm:gap-3">
             <a
               href="#videoteca"
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#F2B705]/40 bg-[#322c24] px-3 py-1.5 text-xs font-bold text-[#F2B705] transition hover:bg-[#423b31] sm:text-sm"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#F2B705]/45 bg-[#2a241e] px-3 py-1.5 text-xs font-bold text-[#fbf4e4] transition hover:border-[#F2B705] hover:bg-[#383028] sm:text-sm"
             >
-              <Film className="h-4 w-4" aria-hidden="true" />
+              <Film className="h-4 w-4 text-[#F2B705]" aria-hidden="true" />
               <span>Videoteca por categorías</span>
             </a>
 
@@ -191,12 +200,12 @@ export default function App() {
         </div>
       </header>
 
-      {/* Main Webdoc Layout: Sticky Chapter Sidebar + Editorial Reading Column */}
-      <div className="mx-auto grid max-w-[1500px] grid-cols-1 md:grid-cols-[240px_minmax(0,1fr)] lg:grid-cols-[270px_minmax(0,1fr)]">
+      {/* Main Webdoc Layout: Full-bleed Sticky Chapter Sidebar + Editorial Reading Column */}
+      <div className="grid w-full grid-cols-1 md:grid-cols-[248px_minmax(0,1fr)] lg:grid-cols-[264px_minmax(0,1fr)]">
         {/* Chapter Navigation Rail */}
         <nav
           aria-label="Capítulos del webdocumental"
-          className="sticky top-[53px] z-30 flex gap-1.5 overflow-x-auto border-b border-[#473f36] bg-[#2a2520] px-3 py-2.5 text-[#fbf4e4] md:top-[57px] md:block md:h-[calc(100vh-57px)] md:overflow-y-auto md:border-r md:border-b-0 md:px-4 md:py-6"
+          className="editorial-sidebar-grain sticky top-[53px] z-30 flex gap-1.5 overflow-x-auto border-b border-[#3d352c] px-3 py-2.5 text-[#fbf4e4] md:top-[57px] md:block md:h-[calc(100vh-57px)] md:overflow-y-auto md:border-r md:border-b-0 md:px-4 md:py-6"
         >
           <p className="mb-3 hidden px-2 font-mono-tabular text-xs font-bold uppercase tracking-widest text-[#C9B99B] md:block">
             Capítulos · Webdoc
@@ -227,7 +236,7 @@ export default function App() {
           })}
 
           {/* Brigada Quick Anchor on Desktop Sidebar */}
-          <div className="mt-6 hidden rounded-xl border border-white/10 bg-[#363028] p-4 md:block">
+          <div className="mt-6 hidden rounded-xl border border-white/10 bg-[#2e2822]/90 p-4 md:block">
             <div className="flex flex-col items-center text-center">
               <BrigadaAvatar pose="saludando" size="sm" />
               <p className="mt-2 font-mono-tabular text-[11px] font-bold uppercase tracking-widest text-[#F2B705]">
@@ -241,23 +250,23 @@ export default function App() {
         </nav>
 
         {/* Main Content */}
-        <main className="min-w-0 px-4 py-6 sm:px-8 sm:py-10 lg:px-12">
+        <main className="min-w-0">
           {/* ==================== CAPÍTULO 1 ==================== */}
           <section
             id="inicio"
-            className="scroll-mt-20 space-y-10 border-b border-[var(--border-hairline)] pb-14"
+            className="scroll-mt-16 border-b border-[var(--border-hairline)]"
           >
-            {/* Hero Cover with 6.jpg atmospheric background & transparencies + Cover Video */}
+            {/* Full-bleed Hero Cover with 6.jpg atmospheric background & transparencies + Cover Video */}
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, ease: 'easeOut' }}
-              className="editorial-banner rounded-2xl p-6 text-white sm:p-10 lg:p-12"
+              className="editorial-banner-bleed px-6 py-12 text-white sm:px-10 sm:py-16 lg:px-16 lg:py-20"
               style={{
-                backgroundImage: `linear-gradient(108deg, rgba(16, 12, 9, 0.93) 0%, rgba(24, 17, 13, 0.78) 54%, rgba(18, 13, 10, 0.45) 100%), url('${MEDIA_ASSETS.heroBg}')`,
+                backgroundImage: `linear-gradient(96deg, rgba(16, 12, 9, 0.94) 0%, rgba(22, 16, 12, 0.78) 50%, rgba(16, 12, 9, 0.38) 100%), url('${MEDIA_ASSETS.heroBg}')`,
               }}
             >
-              <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+              <div className="relative z-10 mx-auto grid max-w-[1220px] grid-cols-1 items-center gap-8 lg:grid-cols-12">
                 <div className="space-y-5 lg:col-span-6">
                   <div className="flex items-center gap-3">
                     <span aria-hidden="true" className="h-[1.5px] w-7 bg-[#F2B705]" />
@@ -318,6 +327,7 @@ export default function App() {
             />
 
             {/* Chapter 1 Editorial Narrative + 30.jpg + Balance 2023 */}
+            <div className="mx-auto max-w-[1220px] space-y-10 px-5 py-10 sm:px-8 lg:px-14">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
               <div className="space-y-6 lg:col-span-7">
                 <p className="max-w-prose text-lg leading-relaxed text-[var(--ink-secondary)] first-letter:float-left first-letter:mr-3 first-letter:font-serif first-letter:text-5xl first-letter:font-bold first-letter:text-[var(--ink-primary)]">
@@ -399,12 +409,13 @@ export default function App() {
 
             {/* Interactive Poll */}
             <EmergencyPoll />
+            </div>
           </section>
 
           {/* ==================== CAPÍTULO 2 ==================== */}
           <section
             id="jicamarca"
-            className="scroll-mt-20 space-y-8 border-b border-[var(--border-hairline)] py-14"
+            className="scroll-mt-16 border-b border-[var(--border-hairline)]"
           >
             {/* Chapter 2 Photographic Banner (50.png) */}
             <ChapterBanner
@@ -415,16 +426,18 @@ export default function App() {
               bgImage={MEDIA_ASSETS.cap2HeaderBg}
             />
 
-            <TestimonialsSection />
+            <div className="mx-auto max-w-[1220px] space-y-8 px-5 py-10 sm:px-8 lg:px-14">
+              <TestimonialsSection />
 
-            {/* Post-it 15 de marzo de 2023 with 12.jpg on the right */}
-            <PostItCompanion item={CHAPTER_POSTITS.cap2Balance} align="left" />
+              {/* Post-it 15 de marzo de 2023 with 12.jpg on the right */}
+              <PostItCompanion item={CHAPTER_POSTITS.cap2Balance} align="left" />
+            </div>
           </section>
 
           {/* ==================== CAPÍTULO 3 ==================== */}
           <section
             id="mochila"
-            className="scroll-mt-20 space-y-8 border-b border-[var(--border-hairline)] py-14"
+            className="scroll-mt-16 border-b border-[var(--border-hairline)]"
           >
             {/* Chapter 3 Photographic Banner (8.jpg) */}
             <ChapterBanner
@@ -435,6 +448,7 @@ export default function App() {
               bgImage={MEDIA_ASSETS.cap3HeaderBg}
             />
 
+            <div className="mx-auto max-w-[1220px] space-y-8 px-5 py-10 sm:px-8 lg:px-14">
             {/* Specialist 3 Pillars + Updated Mochila Video (X0aa-ILJ5pQ) */}
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
               <div className="editorial-card flex flex-col justify-between space-y-5 rounded-xl p-6 lg:col-span-5">
@@ -658,12 +672,13 @@ export default function App() {
                 <PostItCompanion key={note.id} item={note} />
               ))}
             </div>
+            </div>
           </section>
 
           {/* ==================== CAPÍTULO 4 ==================== */}
           <section
             id="juego"
-            className="scroll-mt-20 space-y-8 border-b border-[var(--border-hairline)] py-14"
+            className="scroll-mt-16 border-b border-[var(--border-hairline)]"
           >
             {/* Chapter 4 Photographic Banner (20.jpg) */}
             <ChapterBanner
@@ -674,28 +689,77 @@ export default function App() {
               bgImage={MEDIA_ASSETS.cap4HeaderBg}
             />
 
-            <EscapeHuaicoGame />
+            <div className="mx-auto max-w-[1220px] space-y-8 px-5 py-10 sm:px-8 lg:px-14">
+              <EscapeHuaicoGame />
 
-            {/* 3 Post-its below the Game */}
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-              {CHAPTER_POSTITS.cap4List.map((note) => (
-                <PostItCompanion key={note.id} item={note} />
-              ))}
+              {/* 3 Post-its below the Game */}
+              <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+                {CHAPTER_POSTITS.cap4List.map((note) => (
+                  <PostItCompanion key={note.id} item={note} />
+                ))}
+              </div>
             </div>
           </section>
 
           {/* ==================== CAPÍTULO 5 + VIDEOTECA + CIERRE ==================== */}
-          <section id="rutas" className="scroll-mt-20 space-y-10 pt-14 pb-8">
-            {/* Chapter 5 Photographic Banner (23.jpg) */}
+          <section id="rutas" className="scroll-mt-16">
+            {/* Chapter 5 Full-Bleed Photographic Banner (23.jpg) */}
             <ChapterBanner
               kicker="Capítulo 05 · Territorio y prevención futura"
               title="Rutas de evacuación en"
               emphasisWord="Anexo 22"
-              subtitle="Explora el plano interactivo de El Valle en Jicamarca (-11.880209, -76.953531) para distinguir los ejes de quebrada peligrosos y visualizar las rutas reales hacia zonas seguras."
+              subtitle="Explora el plano interactivo de El Valle en Jicamarca (-11.880209, -76.953531) para distinguir los ejes de quebrada peligrosos y los puntos altos de encuentro vecinal."
               bgImage={MEDIA_ASSETS.cap5HeaderBg}
-            />
+            >
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href="#mapa-evacuacion"
+                  className="inline-flex items-center gap-2 rounded-md bg-[#F2B705] px-5 py-2.5 text-sm font-bold text-[#25211c] shadow-sm transition hover:bg-[#e0a904]"
+                >
+                  <MapPin className="h-4 w-4" aria-hidden="true" />
+                  <span>Ver mapa interactivo</span>
+                </a>
+                <a
+                  href="#videoteca"
+                  className="inline-flex items-center gap-2 rounded-md border border-white/30 bg-black/35 px-5 py-2.5 text-sm font-bold text-white backdrop-blur-xs transition hover:bg-black/60"
+                >
+                  <Play className="h-4 w-4" aria-hidden="true" />
+                  <span>Consultar videoteca</span>
+                </a>
+              </div>
 
-            <EvacuationMap />
+              <div className="mt-8 border-t border-white/15 pt-5">
+                <p className="font-mono-tabular text-[11px] font-bold uppercase tracking-widest text-[#d4c7b2]">
+                  Balance de marzo de 2023 · Jicamarca
+                </p>
+                <div className="mt-3 flex flex-wrap items-center gap-8 sm:gap-12">
+                  <div className="flex items-center gap-3">
+                    <Home className="h-5 w-5 text-[#F2B705]" aria-hidden="true" />
+                    <div>
+                      <span className="font-serif text-3xl font-black leading-none text-white sm:text-4xl">
+                        500
+                      </span>
+                      <p className="mt-1 text-xs text-[#e5dbc8]">Viviendas afectadas</p>
+                    </div>
+                  </div>
+                  <div className="hidden h-10 w-px bg-white/15 sm:block" aria-hidden="true" />
+                  <div className="flex items-center gap-3">
+                    <Users className="h-5 w-5 text-[#F2B705]" aria-hidden="true" />
+                    <div>
+                      <span className="font-serif text-3xl font-black leading-none text-[#F2B705] sm:text-4xl">
+                        +3 500
+                      </span>
+                      <p className="mt-1 text-xs text-[#e5dbc8]">Personas damnificadas</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </ChapterBanner>
+
+            <div className="mx-auto max-w-[1220px] space-y-10 px-5 py-10 sm:px-8 lg:px-14">
+              <div id="mapa-evacuacion" className="scroll-mt-20">
+                <EvacuationMap />
+              </div>
 
             {/* Videoteca Categorizada */}
             <div id="videoteca" className="scroll-mt-20 space-y-4 pt-4">
@@ -710,7 +774,7 @@ export default function App() {
                 </div>
                 <div className="flex items-center gap-2 text-xs font-semibold text-[var(--ink-secondary)]">
                   <ShieldAlert className="h-4 w-4 text-[#D97724]" aria-hidden="true" />
-                  <span>{VIDEOS.length} videos en YouTube · 2 carpetas Drive · Prensa y mapa</span>
+                  <span>{VIDEOS.length} videos organizados en YouTube</span>
                 </div>
               </div>
 
@@ -719,6 +783,7 @@ export default function App() {
 
             {/* Post-it ENFEN 2026 - 2027 with 5.jpg on right */}
             <PostItCompanion item={CHAPTER_POSTITS.cap5Enfen} align="left" />
+            </div>
 
             {/* Dramatic Dark Cinematic Closing Section + Final Video */}
             <motion.section
@@ -726,7 +791,7 @@ export default function App() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.55, ease: 'easeOut' }}
-              className="editorial-banner rounded-2xl px-6 py-12 text-center text-[#fbf4e4] sm:px-10 sm:py-16"
+              className="editorial-banner-bleed border-t border-white/10 px-6 py-14 text-center text-[#fbf4e4] sm:px-10 sm:py-20"
               style={{
                 backgroundImage: `radial-gradient(circle at 50% 30%, rgba(217, 119, 36, 0.22) 0%, rgba(16, 12, 10, 0.91) 62%, rgba(12, 9, 7, 0.98) 100%), url('${MEDIA_ASSETS.cap2PostItPhoto}')`,
               }}
