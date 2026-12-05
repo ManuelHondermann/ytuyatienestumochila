@@ -87,7 +87,7 @@ export const CHAPTERS = [
   { id: 'jicamarca', code: '02', label: 'Testimonios de Jicamarca' },
   { id: 'mochila', code: '03', label: 'Especialista y mochila' },
   { id: 'juego', code: '04', label: 'Escapa del huaico' },
-  { id: 'rutas', code: '05', label: 'Rutas y videoteca' },
+  { id: 'rutas', code: '05', label: 'Rutas de evacuación' },
 ] as const;
 
 export const HERMES_SPECIALIST_INTRO =

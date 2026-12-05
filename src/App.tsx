@@ -5,25 +5,22 @@ import {
   Backpack,
   ExternalLink,
   FileText,
-  Film,
   HeartPulse,
   Home,
   MapPin,
   Moon,
   Play,
-  ShieldAlert,
   Stethoscope,
   Sun,
   Users,
   Utensils,
 } from 'lucide-react';
-import { motion } from 'motion/react';
+import { motion, MotionConfig } from 'motion/react';
 import { BrigadaAvatar, PostItCompanion } from './components/BrigadaAvatar';
 import { EmergencyPoll } from './components/EmergencyPoll';
 import { EscapeHuaicoGame } from './components/EscapeHuaicoGame';
 import { EvacuationMap } from './components/EvacuationMap';
 import { TestimonialsSection } from './components/TestimonialsSection';
-import { VideoHub } from './components/VideoHub';
 import {
   CHAPTERS,
   CHAPTER_POSTITS,
@@ -33,6 +30,22 @@ import {
 } from './data/webdocData';
 
 const HERMES_VIDEOS = VIDEOS.filter((v) => v.id.startsWith('hermes-'));
+
+const ScrollReveal: React.FC<{
+  children: React.ReactNode;
+  delay?: number;
+  className?: string;
+}> = ({ children, delay = 0, className = '' }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 30, scale: 0.985 }}
+    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+    viewport={{ once: true, amount: 0.14 }}
+    transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay }}
+    className={className}
+  >
+    {children}
+  </motion.div>
+);
 
 interface ChapterBannerProps {
   kicker: string;
@@ -52,18 +65,20 @@ const ChapterBanner: React.FC<ChapterBannerProps> = ({
   children,
 }) => {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.5, ease: 'easeOut' }}
+    <div
       className="editorial-banner-bleed border-y border-white/10 px-6 py-12 text-[#fbf4e4] sm:px-10 sm:py-16 lg:px-16 lg:py-20"
       style={{
         backgroundImage: `linear-gradient(92deg, rgba(16, 12, 9, 0.94) 0%, rgba(20, 15, 11, 0.78) 48%, rgba(16, 12, 9, 0.34) 100%), url('${bgImage}')`,
       }}
     >
       <div className="relative z-10 mx-auto max-w-[1220px]">
-        <div className="max-w-3xl space-y-4">
+        <motion.div
+          initial={{ opacity: 0, y: 26 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-3xl space-y-4"
+        >
           <div className="flex items-center gap-3">
             <span aria-hidden="true" className="h-[1.5px] w-7 bg-[#F2B705]" />
             <p className="font-mono-tabular text-xs font-bold uppercase tracking-widest text-[#F2B705]">
@@ -79,11 +94,20 @@ const ChapterBanner: React.FC<ChapterBannerProps> = ({
           <p className="max-w-2xl text-base leading-relaxed text-[#efe6d6] sm:text-lg">
             {subtitle}
           </p>
-        </div>
+        </motion.div>
 
-        {children}
+        {children && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: 0.12 }}
+          >
+            {children}
+          </motion.div>
+        )}
       </div>
-    </motion.div>
+    </div>
   );
 };
 
@@ -162,6 +186,7 @@ export default function App() {
   const activeHermesVideo = HERMES_VIDEOS[activeHermesIndex] ?? HERMES_VIDEOS[0];
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="editorial-texture-grain min-h-screen bg-[var(--surface-page)] text-[var(--ink-primary)] transition-colors duration-200">
       {/* Top Scroll Progress Line */}
       <div
@@ -171,7 +196,7 @@ export default function App() {
       />
 
       {/* Top Sticky Header */}
-      <header className="sticky top-0 z-40 border-b border-[#F2B705]/70 bg-[#1d1915]/98 text-[#fbf4e4] backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-[#F2B705]/70 bg-[#1d1915]/95 text-[#fbf4e4] backdrop-blur-md">
         <div className="flex w-full items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <a href="#inicio" className="flex items-center gap-2.5 text-left">
             <span className="text-lg font-black tracking-tight text-[#F2B705] sm:text-2xl">
@@ -180,18 +205,10 @@ export default function App() {
           </a>
 
           <div className="flex items-center gap-2 sm:gap-3">
-            <a
-              href="#videoteca"
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#F2B705]/45 bg-[#2a241e] px-3 py-1.5 text-xs font-bold text-[#fbf4e4] transition hover:border-[#F2B705] hover:bg-[#383028] sm:text-sm"
-            >
-              <Film className="h-4 w-4 text-[#F2B705]" aria-hidden="true" />
-              <span>Videoteca por categorías</span>
-            </a>
-
             <button
               type="button"
               onClick={() => setDark((d) => !d)}
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#F2B705] px-3 py-1.5 text-xs font-bold text-[#25211c] transition hover:bg-[#e0a904] sm:text-sm"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#F2B705] px-3 py-1.5 text-xs font-bold text-[#25211c] shadow-sm transition hover:bg-[#e0a904] sm:text-sm"
             >
               {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
               <span className="hidden sm:inline">{dark ? 'Modo claro' : 'Modo oscuro'}</span>
@@ -236,7 +253,7 @@ export default function App() {
           })}
 
           {/* Brigada Quick Anchor on Desktop Sidebar */}
-          <div className="mt-6 hidden rounded-xl border border-white/10 bg-[#2e2822]/90 p-4 md:block">
+          <div className="liquid-glass-dark mt-6 hidden rounded-xl p-4 md:block">
             <div className="flex flex-col items-center text-center">
               <BrigadaAvatar pose="saludando" size="sm" />
               <p className="mt-2 font-mono-tabular text-[11px] font-bold uppercase tracking-widest text-[#F2B705]">
@@ -290,14 +307,14 @@ export default function App() {
                     </a>
                     <a
                       href="#juego"
-                      className="inline-flex items-center gap-2 rounded-md border border-white/30 bg-black/45 px-5 py-2.5 text-sm font-bold text-white backdrop-blur-xs transition hover:bg-black/65"
+                      className="liquid-glass-dark inline-flex items-center gap-2 rounded-md px-5 py-2.5 text-sm font-bold text-white transition hover:bg-black/65"
                     >
                       <span>Jugar: Escapa del huaico</span>
                     </a>
                   </div>
                 </div>
 
-                <figure className="rounded-xl border border-white/20 bg-black/35 p-2.5 backdrop-blur-xs shadow-2xl lg:col-span-6">
+                <figure className="liquid-glass-dark rounded-xl p-2.5 lg:col-span-6">
                   <div className="overflow-hidden rounded-lg bg-[#120e0c]">
                     <video
                       src={MEDIA_ASSETS.coverVideo}
@@ -330,25 +347,31 @@ export default function App() {
             <div className="mx-auto max-w-[1220px] space-y-10 px-5 py-10 sm:px-8 lg:px-14">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
               <div className="space-y-6 lg:col-span-7">
-                <p className="max-w-prose text-lg leading-relaxed text-[var(--ink-secondary)] first-letter:float-left first-letter:mr-3 first-letter:font-serif first-letter:text-5xl first-letter:font-bold first-letter:text-[var(--ink-primary)]">
-                  Las lluvias intensas asociadas al ciclón Yaku activaron las quebradas que rodean Jicamarca. En cuestión de minutos, el lodo, las piedras y el agua turbia descendieron desde los cerros e invadieron calles, viviendas y el Centro de Salud El Valle.
-                </p>
+                <ScrollReveal>
+                  <p className="max-w-prose text-lg leading-relaxed text-[var(--ink-secondary)] first-letter:float-left first-letter:mr-3 first-letter:font-serif first-letter:text-5xl first-letter:font-bold first-letter:text-[var(--ink-primary)]">
+                    Las lluvias intensas asociadas al ciclón Yaku activaron las quebradas que rodean Jicamarca. En cuestión de minutos, el lodo, las piedras y el agua turbia descendieron desde los cerros e invadieron calles, viviendas y el Centro de Salud El Valle.
+                  </p>
+                </ScrollReveal>
 
-                <p className="max-w-prose text-base leading-relaxed text-[var(--ink-secondary)]">
-                  En este recorrido interactivo, la <strong>Brigada Jicamarca</strong> te acompaña con preguntas vecinales en video, notas clave para comprender el territorio, recomendaciones de especialistas y un simulador 2D para entrenar la respuesta familiar.
-                </p>
+                <ScrollReveal delay={0.08}>
+                  <p className="max-w-prose text-base leading-relaxed text-[var(--ink-secondary)]">
+                    En este recorrido interactivo, la <strong>Brigada Jicamarca</strong> te acompaña con preguntas vecinales en video, notas clave para comprender el territorio, recomendaciones de especialistas y un simulador 2D para entrenar la respuesta familiar.
+                  </p>
+                </ScrollReveal>
 
-                <div className="editorial-card flex flex-col items-center gap-4 rounded-xl p-5 sm:flex-row">
-                  <BrigadaAvatar pose="saludando" size="sm" />
-                  <div className="space-y-1">
-                    <p className="font-mono-tabular text-xs font-bold uppercase tracking-widest text-[#D97724]">
-                      Bienvenida · Brigada Jicamarca
-                    </p>
-                    <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
-                      «Hola, soy parte de la Brigada Jicamarca. Mientras avanzas por la historia verás tarjetas tipo post-it con cifras y consejos prácticos que no podemos olvidar antes de la próxima temporada de lluvias.»
-                    </p>
+                <ScrollReveal delay={0.12}>
+                  <div className="editorial-card flex flex-col items-center gap-4 rounded-xl p-5 sm:flex-row">
+                    <BrigadaAvatar pose="saludando" size="sm" />
+                    <div className="space-y-1">
+                      <p className="font-mono-tabular text-xs font-bold uppercase tracking-widest text-[#D97724]">
+                        Bienvenida · Brigada Jicamarca
+                      </p>
+                      <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+                        «Hola, soy parte de la Brigada Jicamarca. Mientras avanzas por la historia verás tarjetas tipo post-it con cifras y consejos prácticos que no podemos olvidar antes de la próxima temporada de lluvias.»
+                      </p>
+                    </div>
                   </div>
-                </div>
+                </ScrollReveal>
 
                 {/* CENEPRED Post-it updated to San Antonio de Chaclla */}
                 <PostItCompanion item={CHAPTER_POSTITS.cap1Sjl} />
@@ -356,59 +379,65 @@ export default function App() {
 
               <div className="space-y-6 lg:col-span-5">
                 {/* 30.jpg alongside narrative & Bienvenida */}
-                <figure className="editorial-card overflow-hidden rounded-xl">
-                  <img
-                    src={MEDIA_ASSETS.cap1WelcomePhoto}
-                    alt="Calles de Jicamarca en San Antonio de Chaclla y carpa de atención de emergencia"
-                    referrerPolicy="no-referrer"
-                    loading="lazy"
-                    className="aspect-[4/3] w-full object-cover"
-                  />
-                  <figcaption className="border-t border-[var(--border-hairline)] bg-[var(--surface-muted)] px-4 py-2.5 font-mono-tabular text-xs text-[var(--ink-secondary)]">
-                    Fig. 02 · Registro en campo · Sector El Valle, San Antonio de Chaclla.
-                  </figcaption>
-                </figure>
+                <ScrollReveal delay={0.08}>
+                  <figure className="editorial-card overflow-hidden rounded-xl">
+                    <img
+                      src={MEDIA_ASSETS.cap1WelcomePhoto}
+                      alt="Calles de Jicamarca en San Antonio de Chaclla y carpa de atención de emergencia"
+                      referrerPolicy="no-referrer"
+                      loading="lazy"
+                      className="aspect-[4/3] w-full object-cover"
+                    />
+                    <figcaption className="border-t border-[var(--border-hairline)] bg-[var(--surface-muted)]/75 px-4 py-2.5 font-mono-tabular text-xs text-[var(--ink-secondary)]">
+                      Fig. 02 · Registro en campo · Sector El Valle, San Antonio de Chaclla.
+                    </figcaption>
+                  </figure>
+                </ScrollReveal>
 
-                <aside className="editorial-card rounded-xl p-6">
-                  <p className="font-mono-tabular text-xs font-bold uppercase tracking-widest text-[#A92F27] dark:text-[#fca5a5]">
-                    Balance de marzo de 2023 · Jicamarca
-                  </p>
-                  <div className="mt-4 grid grid-cols-2 gap-4 border-b border-[var(--border-hairline)] pb-4">
-                    <div>
-                      <span className="font-mono-tabular text-3xl font-black text-[var(--ink-primary)] sm:text-4xl">
-                        500
-                      </span>
-                      <p className="mt-0.5 text-sm text-[var(--ink-secondary)]">
-                        Viviendas afectadas en El Valle
-                      </p>
+                <ScrollReveal delay={0.16}>
+                  <aside className="editorial-card rounded-xl p-6">
+                    <p className="font-mono-tabular text-xs font-bold uppercase tracking-widest text-[#A92F27] dark:text-[#fca5a5]">
+                      Balance de marzo de 2023 · Jicamarca
+                    </p>
+                    <div className="mt-4 grid grid-cols-2 gap-4 border-b border-[var(--border-hairline)] pb-4">
+                      <div>
+                        <span className="font-mono-tabular text-3xl font-black text-[var(--ink-primary)] sm:text-4xl">
+                          500
+                        </span>
+                        <p className="mt-0.5 text-sm text-[var(--ink-secondary)]">
+                          Viviendas afectadas en El Valle
+                        </p>
+                      </div>
+                      <div>
+                        <span className="font-mono-tabular text-3xl font-black text-[#D97724] sm:text-4xl">
+                          +3 500
+                        </span>
+                        <p className="mt-0.5 text-sm text-[var(--ink-secondary)]">
+                          Personas damnificadas
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <span className="font-mono-tabular text-3xl font-black text-[#D97724] sm:text-4xl">
-                        +3 500
-                      </span>
-                      <p className="mt-0.5 text-sm text-[var(--ink-secondary)]">
-                        Personas damnificadas
-                      </p>
-                    </div>
-                  </div>
-                  <p className="mt-4 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                    Reporte recogido tras la emergencia por lluvias en Jicamarca (Anexo 22).
-                  </p>
-                  <a
-                    href="https://elcomercio.pe/lima/sucesos/lluvias-y-huaicos-sin-comida-ni-vivienda-los-fatidicos-efectos-del-huaico-en-jicamarca-huarochiri-ciclon-yaku-inundaciones-aludes-viviendas-damnificados-lima-noticia/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-[#8B6247] underline underline-offset-4 hover:text-[#D97724] dark:text-[#F2B705]"
-                  >
-                    <span>Balance de la Defensoría en El Comercio</span>
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                </aside>
+                    <p className="mt-4 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                      Reporte recogido tras la emergencia por lluvias en Jicamarca (Anexo 22).
+                    </p>
+                    <a
+                      href="https://elcomercio.pe/lima/sucesos/lluvias-y-huaicos-sin-comida-ni-vivienda-los-fatidicos-efectos-del-huaico-en-jicamarca-huarochiri-ciclon-yaku-inundaciones-aludes-viviendas-damnificados-lima-noticia/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-[#8B6247] underline underline-offset-4 hover:text-[#D97724] dark:text-[#F2B705]"
+                    >
+                      <span>Balance de la Defensoría en El Comercio</span>
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  </aside>
+                </ScrollReveal>
               </div>
             </div>
 
             {/* Interactive Poll */}
-            <EmergencyPoll />
+            <ScrollReveal delay={0.08}>
+              <EmergencyPoll />
+            </ScrollReveal>
             </div>
           </section>
 
@@ -427,7 +456,9 @@ export default function App() {
             />
 
             <div className="mx-auto max-w-[1220px] space-y-8 px-5 py-10 sm:px-8 lg:px-14">
-              <TestimonialsSection />
+              <ScrollReveal>
+                <TestimonialsSection />
+              </ScrollReveal>
 
               {/* Post-it 15 de marzo de 2023 with 12.jpg on the right */}
               <PostItCompanion item={CHAPTER_POSTITS.cap2Balance} align="left" />
@@ -451,7 +482,7 @@ export default function App() {
             <div className="mx-auto max-w-[1220px] space-y-8 px-5 py-10 sm:px-8 lg:px-14">
             {/* Specialist 3 Pillars + Updated Mochila Video (X0aa-ILJ5pQ) */}
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-              <div className="editorial-card flex flex-col justify-between space-y-5 rounded-xl p-6 lg:col-span-5">
+              <ScrollReveal className="editorial-card flex flex-col justify-between space-y-5 rounded-xl p-6 lg:col-span-5">
                 <div className="space-y-4">
                   <div className="flex items-center gap-2 text-[#D97724]">
                     <Backpack className="h-5 w-5" aria-hidden="true" />
@@ -527,10 +558,10 @@ export default function App() {
                 <p className="border-t border-[var(--border-hairline)] pt-3 font-mono-tabular text-xs text-[var(--ink-secondary)]">
                   Ubica la mochila cerca de la puerta de salida para evacuar sin demoras.
                 </p>
-              </div>
+              </ScrollReveal>
 
               {/* Updated Backpack Video: https://youtu.be/X0aa-ILJ5pQ */}
-              <div className="editorial-card overflow-hidden rounded-xl lg:col-span-7">
+              <ScrollReveal delay={0.1} className="editorial-card overflow-hidden rounded-xl lg:col-span-7">
                 <div className="border-b border-[var(--border-hairline)] bg-[var(--surface-muted)] px-5 py-3.5">
                   <span className="font-mono-tabular text-xs font-bold uppercase tracking-widest text-[#8B6247] dark:text-[#F2B705]">
                     Video práctico · Paso a paso
@@ -563,11 +594,11 @@ export default function App() {
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 </div>
-              </div>
+              </ScrollReveal>
             </div>
 
             {/* Specialist Block: Brigadista Hermes Rodríguez (4 Videos + Exact Intro Copy) */}
-            <div className="editorial-card overflow-hidden rounded-2xl p-6 sm:p-8">
+            <ScrollReveal delay={0.08} className="editorial-card overflow-hidden rounded-2xl p-6 sm:p-8">
               <div className="mb-6 space-y-3 border-b border-[var(--border-hairline)] pb-5">
                 <div className="flex items-center gap-2 text-[#D97724]">
                   <Stethoscope className="h-5 w-5" aria-hidden="true" />
@@ -664,12 +695,14 @@ export default function App() {
                   })}
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* 3 Post-its below Specialist & Mochila */}
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-              {CHAPTER_POSTITS.cap3List.map((note) => (
-                <PostItCompanion key={note.id} item={note} />
+              {CHAPTER_POSTITS.cap3List.map((note, idx) => (
+                <ScrollReveal key={note.id} delay={idx * 0.08}>
+                  <PostItCompanion item={note} />
+                </ScrollReveal>
               ))}
             </div>
             </div>
@@ -690,18 +723,22 @@ export default function App() {
             />
 
             <div className="mx-auto max-w-[1220px] space-y-8 px-5 py-10 sm:px-8 lg:px-14">
-              <EscapeHuaicoGame />
+              <ScrollReveal>
+                <EscapeHuaicoGame />
+              </ScrollReveal>
 
               {/* 3 Post-its below the Game */}
               <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-                {CHAPTER_POSTITS.cap4List.map((note) => (
-                  <PostItCompanion key={note.id} item={note} />
+                {CHAPTER_POSTITS.cap4List.map((note, idx) => (
+                  <ScrollReveal key={note.id} delay={idx * 0.08}>
+                    <PostItCompanion item={note} />
+                  </ScrollReveal>
                 ))}
               </div>
             </div>
           </section>
 
-          {/* ==================== CAPÍTULO 5 + VIDEOTECA + CIERRE ==================== */}
+          {/* ==================== CAPÍTULO 5 + CIERRE ==================== */}
           <section id="rutas" className="scroll-mt-16">
             {/* Chapter 5 Full-Bleed Photographic Banner (23.jpg) */}
             <ChapterBanner
@@ -718,13 +755,6 @@ export default function App() {
                 >
                   <MapPin className="h-4 w-4" aria-hidden="true" />
                   <span>Ver mapa interactivo</span>
-                </a>
-                <a
-                  href="#videoteca"
-                  className="inline-flex items-center gap-2 rounded-md border border-white/30 bg-black/35 px-5 py-2.5 text-sm font-bold text-white backdrop-blur-xs transition hover:bg-black/60"
-                >
-                  <Play className="h-4 w-4" aria-hidden="true" />
-                  <span>Consultar videoteca</span>
                 </a>
               </div>
 
@@ -757,84 +787,68 @@ export default function App() {
             </ChapterBanner>
 
             <div className="mx-auto max-w-[1220px] space-y-10 px-5 py-10 sm:px-8 lg:px-14">
-              <div id="mapa-evacuacion" className="scroll-mt-20">
-                <EvacuationMap />
-              </div>
-
-            {/* Videoteca Categorizada */}
-            <div id="videoteca" className="scroll-mt-20 space-y-4 pt-4">
-              <div className="flex flex-wrap items-end justify-between gap-3">
-                <div>
-                  <p className="font-mono-tabular text-xs font-bold uppercase tracking-widest text-[#D97724]">
-                    Archivo organizado por categorías
-                  </p>
-                  <h3 className="mt-1 text-2xl font-bold leading-tight sm:text-4xl">
-                    Videoteca completa y enlaces del documental
-                  </h3>
+              <ScrollReveal>
+                <div id="mapa-evacuacion" className="scroll-mt-20">
+                  <EvacuationMap />
                 </div>
-                <div className="flex items-center gap-2 text-xs font-semibold text-[var(--ink-secondary)]">
-                  <ShieldAlert className="h-4 w-4 text-[#D97724]" aria-hidden="true" />
-                  <span>{VIDEOS.length} videos organizados en YouTube</span>
-                </div>
-              </div>
+              </ScrollReveal>
 
-              <VideoHub />
+              {/* Post-it ENFEN 2026 - 2027 with 5.jpg on right */}
+              <PostItCompanion item={CHAPTER_POSTITS.cap5Enfen} align="left" />
             </div>
 
-            {/* Post-it ENFEN 2026 - 2027 with 5.jpg on right */}
-            <PostItCompanion item={CHAPTER_POSTITS.cap5Enfen} align="left" />
-            </div>
+            {/* Final Closing Section with Looping Full-Bleed Background Video + Typography */}
+            <section className="relative flex min-h-[480px] items-center justify-center overflow-hidden border-t border-white/10 bg-[#110d0a] px-6 py-16 text-center text-[#fbf4e4] sm:min-h-[560px] sm:px-10 sm:py-24">
+              <video
+                src={MEDIA_ASSETS.finalVideo}
+                poster={MEDIA_ASSETS.cap5HeaderBg}
+                autoPlay
+                muted
+                loop
+                playsInline
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0d0a08]/75 via-[#120d0a]/52 to-[#0b0806]/85"
+              />
 
-            {/* Dramatic Dark Cinematic Closing Section + Final Video */}
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.55, ease: 'easeOut' }}
-              className="editorial-banner-bleed border-t border-white/10 px-6 py-14 text-center text-[#fbf4e4] sm:px-10 sm:py-20"
-              style={{
-                backgroundImage: `radial-gradient(circle at 50% 30%, rgba(217, 119, 36, 0.22) 0%, rgba(16, 12, 10, 0.91) 62%, rgba(12, 9, 7, 0.98) 100%), url('${MEDIA_ASSETS.cap2PostItPhoto}')`,
-              }}
-            >
-              <div className="relative z-10 mx-auto max-w-4xl space-y-6">
-                <p className="font-mono-tabular text-xs font-bold uppercase tracking-widest text-[#F2B705]">
+              <motion.div
+                initial={{ opacity: 0, y: 32, scale: 0.98 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+                className="relative z-10 mx-auto max-w-4xl space-y-6"
+              >
+                <span className="liquid-glass-dark inline-block rounded-md px-4 py-1.5 font-mono-tabular text-xs font-bold uppercase tracking-widest text-[#F2B705]">
                   Cierre del documental · Prevención comunitaria
-                </p>
+                </span>
 
-                <h2 className="text-4xl font-black leading-[1.03] tracking-tight text-white sm:text-6xl">
+                <h2 className="text-4xl font-black leading-[1.02] tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] sm:text-6xl lg:text-7xl">
                   El desastre <em className="font-semibold italic text-[#F2B705]">no avisa.</em>
                 </h2>
 
                 <div
                   aria-hidden="true"
-                  className="mx-auto h-[1.5px] w-20 bg-[#F2B705]/75"
+                  className="mx-auto h-[2px] w-24 bg-[#F2B705]/85 shadow-sm"
                 />
 
-                <p className="font-mono-tabular text-sm font-bold uppercase tracking-[0.2em] text-[#efe6d6] sm:text-base">
+                <p className="font-mono-tabular text-sm font-bold uppercase tracking-[0.2em] text-[#fbf4e4] drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] sm:text-base">
                   MANTENTE PREPARADO Y ARMA TU MOCHILA DE EMERGENCIA.
                 </p>
 
-                <div className="mx-auto max-w-3xl overflow-hidden rounded-xl border border-[#F2B705]/35 bg-black shadow-2xl">
-                  <video
-                    src={MEDIA_ASSETS.finalVideo}
-                    poster={MEDIA_ASSETS.cap5HeaderBg}
-                    controls
-                    playsInline
-                    className="aspect-video w-full object-cover"
-                  />
-                </div>
-
-                <div className="pt-2">
+                <div className="pt-3">
                   <a
                     href="#inicio"
-                    className="inline-flex items-center gap-2 rounded-md bg-[#F2B705] px-6 py-3 text-sm font-bold text-[#25211c] shadow-md transition hover:bg-[#e0a904]"
+                    className="inline-flex items-center gap-2 rounded-md bg-[#F2B705] px-6 py-3 text-sm font-bold text-[#25211c] shadow-lg transition hover:bg-[#e0a904]"
                   >
                     <ArrowUp className="h-4 w-4" aria-hidden="true" />
                     <span>Volver al inicio</span>
                   </a>
                 </div>
-              </div>
-            </motion.section>
+              </motion.div>
+            </section>
           </section>
         </main>
       </div>
@@ -844,5 +858,6 @@ export default function App() {
         Mientras llega la ayuda · Webdocumental interactivo sobre los huaicos en Jicamarca (Anexo 22, sector El Valle · San Antonio de Chaclla)
       </footer>
     </div>
+    </MotionConfig>
   );
 }
