@@ -79,7 +79,7 @@ export const EmergencyPoll: React.FC = () => {
               type="button"
               onClick={() => handleVote(option)}
               aria-pressed={isSelected}
-              className={`inline-flex items-center gap-2 rounded-md px-5 py-2.5 text-base font-bold transition ${
+              className={`hover-zoom-card inline-flex items-center gap-2 rounded-md px-5 py-2.5 text-base font-bold ${
                 isSelected
                   ? 'bg-[#D97724] text-white ring-2 ring-[#F2B705] ring-offset-2 ring-offset-[var(--surface-card)]'
                   : 'bg-[#F2B705] text-[#25211c] hover:bg-[#e0a904]'

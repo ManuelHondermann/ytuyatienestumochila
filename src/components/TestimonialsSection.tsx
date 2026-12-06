@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ExternalLink, MessageSquareQuote, Play, StickyNote } from 'lucide-react';
+import { MessageSquareQuote, Play, StickyNote } from 'lucide-react';
 import { MEDIA_ASSETS, VIDEOS } from '../data/webdocData';
 import { BrigadaAvatar } from './BrigadaAvatar';
 
@@ -36,7 +36,7 @@ export const TestimonialsSection: React.FC = () => {
               role="tab"
               aria-selected={active}
               onClick={() => handleSelect(idx)}
-              className={`flex flex-col items-start gap-1.5 rounded-lg border p-3.5 text-left transition ${
+              className={`hover-zoom-card flex flex-col items-start gap-1.5 rounded-lg border p-3.5 text-left ${
                 active
                   ? 'border-[#D97724] bg-[#F2B705] text-[#25211c] shadow-sm'
                   : 'border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-primary)] hover:border-[#B78B62]'
@@ -72,28 +72,22 @@ export const TestimonialsSection: React.FC = () => {
           </div>
 
           <div className="aspect-video w-full bg-[#1e1b18]">
-            <iframe
-              key={current.youtubeId}
-              className="h-full w-full"
-              src={`https://www.youtube-nocookie.com/embed/${current.youtubeId}?rel=0`}
-              title={`${current.orderLabel}: ${current.title}`}
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
+            <video
+              key={current.localVideo ?? current.id}
+              src={current.localVideo}
+              poster={MEDIA_ASSETS.cap2HeaderBg}
+              controls
+              playsInline
+              preload="metadata"
+              className="h-full w-full bg-black object-contain"
             />
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 text-sm">
             <p className="font-semibold">{current.title}</p>
-            <a
-              href={current.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-bold text-[#8B6247] underline underline-offset-4 hover:text-[#D97724] dark:text-[#F2B705]"
-            >
-              <span>Ver en YouTube</span>
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
+            <span className="font-mono-tabular text-xs font-medium text-[var(--ink-secondary)]">
+              Archivo documental · Anexo 22, El Valle
+            </span>
           </div>
         </div>
 

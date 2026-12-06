@@ -285,7 +285,7 @@ export const EvacuationMap: React.FC = () => {
                       key={pt.id}
                       type="button"
                       onClick={() => setSelectedPoint(pt)}
-                      className={`flex items-center justify-between gap-2 rounded-md px-3 py-2 text-left text-xs font-semibold transition ${
+                      className={`hover-zoom-card flex items-center justify-between gap-2 rounded-md px-3 py-2 text-left text-xs font-semibold ${
                         isActive
                           ? isSafe
                             ? 'bg-emerald-700 text-white ring-2 ring-[#F2B705]/80'
@@ -339,7 +339,7 @@ export const EvacuationMap: React.FC = () => {
               return (
                 <figure
                   key={photo.id}
-                  className={`overflow-hidden rounded-xl border bg-[#25211c] transition ${
+                  className={`hover-zoom-card overflow-hidden rounded-xl border bg-[#25211c] ${
                     highlighted
                       ? 'border-emerald-600 ring-2 ring-emerald-500/40 shadow-md'
                       : 'border-[var(--border-hairline)] opacity-90'

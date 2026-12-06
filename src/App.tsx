@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowDown,
   ArrowUp,
@@ -15,7 +15,7 @@ import {
   Users,
   Utensils,
 } from 'lucide-react';
-import { motion, MotionConfig } from 'motion/react';
+import { motion, MotionConfig, useScroll, useTransform } from 'motion/react';
 import { BrigadaAvatar, PostItCompanion } from './components/BrigadaAvatar';
 import { EmergencyPoll } from './components/EmergencyPoll';
 import { EscapeHuaicoGame } from './components/EscapeHuaicoGame';
@@ -34,18 +34,38 @@ const HERMES_VIDEOS = VIDEOS.filter((v) => v.id.startsWith('hermes-'));
 const ScrollReveal: React.FC<{
   children: React.ReactNode;
   delay?: number;
+  amount?: number;
   className?: string;
-}> = ({ children, delay = 0, className = '' }) => (
+}> = ({ children, delay = 0, amount = 0.08, className = '' }) => (
   <motion.div
-    initial={{ opacity: 0, y: 30, scale: 0.985 }}
+    initial={{ opacity: 0, y: 38, scale: 0.96 }}
     whileInView={{ opacity: 1, y: 0, scale: 1 }}
-    viewport={{ once: true, amount: 0.14 }}
-    transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay }}
+    viewport={{ once: false, amount }}
+    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay }}
     className={className}
   >
     {children}
   </motion.div>
 );
+
+const ScrollParallax: React.FC<{
+  children: React.ReactNode;
+  distance?: number;
+  className?: string;
+}> = ({ children, distance = 24, className = '' }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start end', 'end start'],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], [distance, -distance]);
+
+  return (
+    <motion.div ref={ref} style={{ y }} className={className}>
+      {children}
+    </motion.div>
+  );
+};
 
 interface ChapterBannerProps {
   kicker: string;
@@ -73,10 +93,10 @@ const ChapterBanner: React.FC<ChapterBannerProps> = ({
     >
       <div className="relative z-10 mx-auto max-w-[1220px]">
         <motion.div
-          initial={{ opacity: 0, y: 26 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: false, amount: 0.14 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-3xl space-y-4"
         >
           <div className="flex items-center gap-3">
@@ -98,10 +118,10 @@ const ChapterBanner: React.FC<ChapterBannerProps> = ({
 
         {children && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: 0.12 }}
+            viewport={{ once: false, amount: 0.14 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
           >
             {children}
           </motion.div>
@@ -379,58 +399,62 @@ export default function App() {
 
               <div className="space-y-6 lg:col-span-5">
                 {/* 30.jpg alongside narrative & Bienvenida */}
-                <ScrollReveal delay={0.08}>
-                  <figure className="editorial-card overflow-hidden rounded-xl">
-                    <img
-                      src={MEDIA_ASSETS.cap1WelcomePhoto}
-                      alt="Calles de Jicamarca en San Antonio de Chaclla y carpa de atención de emergencia"
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
-                      className="aspect-[4/3] w-full object-cover"
-                    />
-                    <figcaption className="border-t border-[var(--border-hairline)] bg-[var(--surface-muted)]/75 px-4 py-2.5 font-mono-tabular text-xs text-[var(--ink-secondary)]">
-                      Fig. 02 · Registro en campo · Sector El Valle, San Antonio de Chaclla.
-                    </figcaption>
-                  </figure>
-                </ScrollReveal>
+                <ScrollParallax distance={22}>
+                  <ScrollReveal delay={0.08}>
+                    <figure className="editorial-card overflow-hidden rounded-xl">
+                      <img
+                        src={MEDIA_ASSETS.cap1WelcomePhoto}
+                        alt="Calles de Jicamarca en San Antonio de Chaclla y carpa de atención de emergencia"
+                        referrerPolicy="no-referrer"
+                        loading="lazy"
+                        className="aspect-[4/3] w-full object-cover"
+                      />
+                      <figcaption className="border-t border-[var(--border-hairline)] bg-[var(--surface-muted)]/75 px-4 py-2.5 font-mono-tabular text-xs text-[var(--ink-secondary)]">
+                        Fig. 02 · Registro en campo · Sector El Valle, San Antonio de Chaclla.
+                      </figcaption>
+                    </figure>
+                  </ScrollReveal>
+                </ScrollParallax>
 
-                <ScrollReveal delay={0.16}>
-                  <aside className="editorial-card rounded-xl p-6">
-                    <p className="font-mono-tabular text-xs font-bold uppercase tracking-widest text-[#A92F27] dark:text-[#fca5a5]">
-                      Balance de marzo de 2023 · Jicamarca
-                    </p>
-                    <div className="mt-4 grid grid-cols-2 gap-4 border-b border-[var(--border-hairline)] pb-4">
-                      <div>
-                        <span className="font-mono-tabular text-3xl font-black text-[var(--ink-primary)] sm:text-4xl">
-                          500
-                        </span>
-                        <p className="mt-0.5 text-sm text-[var(--ink-secondary)]">
-                          Viviendas afectadas en El Valle
-                        </p>
+                <ScrollParallax distance={14}>
+                  <ScrollReveal delay={0.14}>
+                    <aside className="editorial-card rounded-xl p-6">
+                      <p className="font-mono-tabular text-xs font-bold uppercase tracking-widest text-[#A92F27] dark:text-[#fca5a5]">
+                        Balance de marzo de 2023 · Jicamarca
+                      </p>
+                      <div className="mt-4 grid grid-cols-2 gap-4 border-b border-[var(--border-hairline)] pb-4">
+                        <div>
+                          <span className="font-mono-tabular text-3xl font-black text-[var(--ink-primary)] sm:text-4xl">
+                            500
+                          </span>
+                          <p className="mt-0.5 text-sm text-[var(--ink-secondary)]">
+                            Viviendas afectadas en El Valle
+                          </p>
+                        </div>
+                        <div>
+                          <span className="font-mono-tabular text-3xl font-black text-[#D97724] sm:text-4xl">
+                            +3 500
+                          </span>
+                          <p className="mt-0.5 text-sm text-[var(--ink-secondary)]">
+                            Personas damnificadas
+                          </p>
+                        </div>
                       </div>
-                      <div>
-                        <span className="font-mono-tabular text-3xl font-black text-[#D97724] sm:text-4xl">
-                          +3 500
-                        </span>
-                        <p className="mt-0.5 text-sm text-[var(--ink-secondary)]">
-                          Personas damnificadas
-                        </p>
-                      </div>
-                    </div>
-                    <p className="mt-4 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                      Reporte recogido tras la emergencia por lluvias en Jicamarca (Anexo 22).
-                    </p>
-                    <a
-                      href="https://elcomercio.pe/lima/sucesos/lluvias-y-huaicos-sin-comida-ni-vivienda-los-fatidicos-efectos-del-huaico-en-jicamarca-huarochiri-ciclon-yaku-inundaciones-aludes-viviendas-damnificados-lima-noticia/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-[#8B6247] underline underline-offset-4 hover:text-[#D97724] dark:text-[#F2B705]"
-                    >
-                      <span>Balance de la Defensoría en El Comercio</span>
-                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
-                  </aside>
-                </ScrollReveal>
+                      <p className="mt-4 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                        Reporte recogido tras la emergencia por lluvias en Jicamarca (Anexo 22).
+                      </p>
+                      <a
+                        href="https://elcomercio.pe/lima/sucesos/lluvias-y-huaicos-sin-comida-ni-vivienda-los-fatidicos-efectos-del-huaico-en-jicamarca-huarochiri-ciclon-yaku-inundaciones-aludes-viviendas-damnificados-lima-noticia/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-[#8B6247] underline underline-offset-4 hover:text-[#D97724] dark:text-[#F2B705]"
+                      >
+                        <span>Balance de la Defensoría en El Comercio</span>
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    </aside>
+                  </ScrollReveal>
+                </ScrollParallax>
               </div>
             </div>
 
@@ -456,7 +480,7 @@ export default function App() {
             />
 
             <div className="mx-auto max-w-[1220px] space-y-8 px-5 py-10 sm:px-8 lg:px-14">
-              <ScrollReveal>
+              <ScrollReveal amount={0.05}>
                 <TestimonialsSection />
               </ScrollReveal>
 
@@ -504,7 +528,7 @@ export default function App() {
                       role="tab"
                       aria-selected={activeBackpackTab === 'botiquin'}
                       onClick={() => setActiveBackpackTab('botiquin')}
-                      className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-sm font-bold transition ${
+                      className={`hover-zoom-card inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-sm font-bold ${
                         activeBackpackTab === 'botiquin'
                           ? 'bg-[#F2B705] text-[#25211c]'
                           : 'bg-[var(--surface-muted)] text-[var(--ink-primary)]'
@@ -518,7 +542,7 @@ export default function App() {
                       role="tab"
                       aria-selected={activeBackpackTab === 'documentos'}
                       onClick={() => setActiveBackpackTab('documentos')}
-                      className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-sm font-bold transition ${
+                      className={`hover-zoom-card inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-sm font-bold ${
                         activeBackpackTab === 'documentos'
                           ? 'bg-[#F2B705] text-[#25211c]'
                           : 'bg-[var(--surface-muted)] text-[var(--ink-primary)]'
@@ -532,7 +556,7 @@ export default function App() {
                       role="tab"
                       aria-selected={activeBackpackTab === 'alimentos'}
                       onClick={() => setActiveBackpackTab('alimentos')}
-                      className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-sm font-bold transition ${
+                      className={`hover-zoom-card inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-sm font-bold ${
                         activeBackpackTab === 'alimentos'
                           ? 'bg-[#F2B705] text-[#25211c]'
                           : 'bg-[var(--surface-muted)] text-[var(--ink-primary)]'
@@ -573,7 +597,7 @@ export default function App() {
                 <div className="aspect-video w-full bg-[#1a1714]">
                   <iframe
                     className="h-full w-full"
-                    src="https://www.youtube-nocookie.com/embed/X0aa-ILJ5pQ?rel=0"
+                    src="https://www.youtube-nocookie.com/embed/X0aa-ILJ5pQ?rel=0&modestbranding=1&iv_load_policy=3"
                     title="Cómo armar tu mochila de emergencia"
                     loading="lazy"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -582,23 +606,14 @@ export default function App() {
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 text-sm">
                   <span className="text-[var(--ink-secondary)]">
-                    Guía actualizada para preparar suministros críticos en el hogar.
+                    Guía audiovisual para preparar suministros críticos en el hogar.
                   </span>
-                  <a
-                    href="https://youtu.be/X0aa-ILJ5pQ"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-bold text-[#8B6247] underline underline-offset-4 hover:text-[#D97724] dark:text-[#F2B705]"
-                  >
-                    <span>Ver video en YouTube</span>
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
                 </div>
               </ScrollReveal>
             </div>
 
-            {/* Specialist Block: Brigadista Hermes Rodríguez (4 Videos + Exact Intro Copy) */}
-            <ScrollReveal delay={0.08} className="editorial-card overflow-hidden rounded-2xl p-6 sm:p-8">
+            {/* Specialist Block: Brigadista Hermes Rodríguez (4 Native Videos + Exact Intro Copy) */}
+            <ScrollReveal delay={0.08} amount={0.05} className="editorial-card overflow-hidden rounded-2xl p-6 sm:p-8">
               <div className="mb-6 space-y-3 border-b border-[var(--border-hairline)] pb-5">
                 <div className="flex items-center gap-2 text-[#D97724]">
                   <Stethoscope className="h-5 w-5" aria-hidden="true" />
@@ -617,14 +632,14 @@ export default function App() {
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
                 <div className="overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-muted)] lg:col-span-7">
                   <div className="aspect-video w-full bg-[#1a1714]">
-                    <iframe
-                      key={activeHermesVideo.youtubeId}
-                      className="h-full w-full"
-                      src={`https://www.youtube-nocookie.com/embed/${activeHermesVideo.youtubeId}?rel=0`}
-                      title={activeHermesVideo.title}
-                      loading="lazy"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
+                    <video
+                      key={activeHermesVideo.localVideo ?? activeHermesVideo.id}
+                      src={activeHermesVideo.localVideo}
+                      poster={MEDIA_ASSETS.cap3HeaderBg}
+                      controls
+                      playsInline
+                      preload="metadata"
+                      className="h-full w-full bg-black object-contain"
                     />
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 text-sm">
@@ -636,15 +651,9 @@ export default function App() {
                         {activeHermesVideo.title}
                       </p>
                     </div>
-                    <a
-                      href={activeHermesVideo.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-bold text-[#8B6247] underline underline-offset-4 hover:text-[#D97724] dark:text-[#F2B705]"
-                    >
-                      <span>Ver en YouTube</span>
-                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
+                    <span className="font-mono-tabular text-xs font-medium text-[var(--ink-secondary)]">
+                      Archivo documental · Jicamarca
+                    </span>
                   </div>
                 </div>
 
@@ -656,7 +665,7 @@ export default function App() {
                         key={vid.id}
                         type="button"
                         onClick={() => setActiveHermesIndex(idx)}
-                        className={`flex items-start gap-3 rounded-xl border p-4 text-left transition ${
+                        className={`hover-zoom-card flex items-start gap-3 rounded-xl border p-4 text-left ${
                           selected
                             ? 'border-[#D97724] bg-[#F2B705] text-[#25211c] shadow-sm'
                             : 'border-[var(--border-hairline)] bg-[var(--surface-page)] text-[var(--ink-primary)] hover:border-[#B78B62]'
@@ -723,7 +732,7 @@ export default function App() {
             />
 
             <div className="mx-auto max-w-[1220px] space-y-8 px-5 py-10 sm:px-8 lg:px-14">
-              <ScrollReveal>
+              <ScrollReveal amount={0.05}>
                 <EscapeHuaicoGame />
               </ScrollReveal>
 
@@ -787,7 +796,7 @@ export default function App() {
             </ChapterBanner>
 
             <div className="mx-auto max-w-[1220px] space-y-10 px-5 py-10 sm:px-8 lg:px-14">
-              <ScrollReveal>
+              <ScrollReveal amount={0.05}>
                 <div id="mapa-evacuacion" className="scroll-mt-20">
                   <EvacuationMap />
                 </div>
@@ -815,10 +824,10 @@ export default function App() {
               />
 
               <motion.div
-                initial={{ opacity: 0, y: 32, scale: 0.98 }}
+                initial={{ opacity: 0, y: 36, scale: 0.965 }}
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+                viewport={{ once: false, amount: 0.16 }}
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                 className="relative z-10 mx-auto max-w-4xl space-y-6"
               >
                 <span className="liquid-glass-dark inline-block rounded-md px-4 py-1.5 font-mono-tabular text-xs font-bold uppercase tracking-widest text-[#F2B705]">

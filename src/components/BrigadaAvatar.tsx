@@ -231,9 +231,9 @@ export const PostItCompanion: React.FC<PostItCompanionProps> = ({
 
   return (
     <motion.aside
-      initial={{ opacity: 0, y: 28, scale: 0.98 }}
+      initial={{ opacity: 0, y: 34, scale: 0.965 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: false, amount: 0.12 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className="postit-note relative rounded-xl p-5 sm:p-6"
     >

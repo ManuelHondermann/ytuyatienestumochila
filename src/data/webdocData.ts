@@ -3,6 +3,7 @@ export type VideoCategory = 'testimonios' | 'especialista';
 export interface VideoEntry {
   id: string;
   youtubeId: string;
+  localVideo?: string;
   url: string;
   category: VideoCategory;
   categoryLabel: string;
@@ -97,6 +98,7 @@ export const VIDEOS: VideoEntry[] = [
   {
     id: 'testimonio-1',
     youtubeId: 'vG8XIi1gP7k',
+    localVideo: '/videos/testimonio-1.mp4',
     url: 'https://youtu.be/vG8XIi1gP7k?si=us_5qSw1zRbGhIIq',
     category: 'testimonios',
     categoryLabel: 'Testimonios · 2023',
@@ -113,6 +115,7 @@ export const VIDEOS: VideoEntry[] = [
   {
     id: 'testimonio-2',
     youtubeId: 'lKtNXvdDn3c',
+    localVideo: '/videos/testimonio-2.mp4',
     url: 'https://youtu.be/lKtNXvdDn3c?si=JpnGA0FvK9dDXj7o',
     category: 'testimonios',
     categoryLabel: 'Testimonios · 2023',
@@ -129,6 +132,7 @@ export const VIDEOS: VideoEntry[] = [
   {
     id: 'testimonio-3',
     youtubeId: '50SsHLiCq-Q',
+    localVideo: '/videos/testimonio-3.mp4',
     url: 'https://youtu.be/50SsHLiCq-Q?si=wMHVTTLJPggRIjUl',
     category: 'testimonios',
     categoryLabel: 'Testimonios · 2023',
@@ -145,6 +149,7 @@ export const VIDEOS: VideoEntry[] = [
   {
     id: 'testimonio-4',
     youtubeId: 'm4oHbvW3cFI',
+    localVideo: '/videos/testimonio-4.mp4',
     url: 'https://youtu.be/m4oHbvW3cFI?si=13cIsKSHWH3E0GEK',
     category: 'testimonios',
     categoryLabel: 'Testimonios · 2023',
@@ -177,6 +182,7 @@ export const VIDEOS: VideoEntry[] = [
   {
     id: 'hermes-1',
     youtubeId: 'aip-h00Dbwc',
+    localVideo: '/videos/especialista-1.mp4',
     url: 'https://youtu.be/aip-h00Dbwc',
     category: 'especialista',
     categoryLabel: 'Especialista · Hermes Rodríguez',
@@ -193,6 +199,7 @@ export const VIDEOS: VideoEntry[] = [
   {
     id: 'hermes-2',
     youtubeId: 'OqqlmSgdgCY',
+    localVideo: '/videos/especialista-2.mp4',
     url: 'https://youtu.be/OqqlmSgdgCY',
     category: 'especialista',
     categoryLabel: 'Especialista · Hermes Rodríguez',
@@ -209,6 +216,7 @@ export const VIDEOS: VideoEntry[] = [
   {
     id: 'hermes-3',
     youtubeId: 'St0QQYULtkc',
+    localVideo: '/videos/especialista-3.mp4',
     url: 'https://youtu.be/St0QQYULtkc',
     category: 'especialista',
     categoryLabel: 'Especialista · Hermes Rodríguez',
@@ -225,6 +233,7 @@ export const VIDEOS: VideoEntry[] = [
   {
     id: 'hermes-4',
     youtubeId: 'ilZI0SklwZY',
+    localVideo: '/videos/especialista-4.mp4',
     url: 'https://youtu.be/ilZI0SklwZY',
     category: 'especialista',
     categoryLabel: 'Especialista · Hermes Rodríguez',
