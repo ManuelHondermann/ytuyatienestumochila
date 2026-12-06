@@ -160,6 +160,10 @@
   box-shadow: 0 14px 28px -12px rgba(34, 26, 18, 0.32);
 }
 
+.editorial-card-static:hover {
+  transform: none;
+}
+
 .liquid-glass-dark {
   background: linear-gradient(
     145deg,

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { MessageSquareQuote, Play, StickyNote } from 'lucide-react';
 import { MEDIA_ASSETS, VIDEOS } from '../data/webdocData';
 import { BrigadaAvatar } from './BrigadaAvatar';
+import { NativeVideoPlayer } from './NativeVideoPlayer';
 
 const TESTIMONIAL_VIDEOS = VIDEOS.filter((v) => v.category === 'testimonios');
 
@@ -58,7 +59,7 @@ export const TestimonialsSection: React.FC = () => {
 
       {/* Interactive Player + Question + Avatar Post-it */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="editorial-card overflow-hidden rounded-xl lg:col-span-7">
+        <div className="editorial-card editorial-card-static overflow-hidden rounded-xl lg:col-span-7">
           <div className="border-b border-[var(--border-hairline)] bg-[var(--surface-muted)] px-5 py-3.5">
             <div className="flex items-center gap-2 text-[#8B6247] dark:text-[#F2B705]">
               <MessageSquareQuote className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -72,14 +73,12 @@ export const TestimonialsSection: React.FC = () => {
           </div>
 
           <div className="aspect-video w-full bg-[#1e1b18]">
-            <video
-              key={current.localVideo ?? current.id}
+            <NativeVideoPlayer
+              key={current.id}
               src={current.localVideo}
+              driveFileId={current.driveFileId}
               poster={MEDIA_ASSETS.cap2HeaderBg}
-              controls
-              playsInline
-              preload="metadata"
-              className="h-full w-full bg-black object-contain"
+              title={`${current.orderLabel}: ${current.title}`}
             />
           </div>
 

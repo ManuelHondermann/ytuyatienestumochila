@@ -20,6 +20,7 @@ import { BrigadaAvatar, PostItCompanion } from './components/BrigadaAvatar';
 import { EmergencyPoll } from './components/EmergencyPoll';
 import { EscapeHuaicoGame } from './components/EscapeHuaicoGame';
 import { EvacuationMap } from './components/EvacuationMap';
+import { NativeVideoPlayer } from './components/NativeVideoPlayer';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import {
   CHAPTERS,
@@ -334,7 +335,7 @@ export default function App() {
                   </div>
                 </div>
 
-                <figure className="liquid-glass-dark rounded-xl p-2.5 lg:col-span-6">
+                <figure className="liquid-glass-dark editorial-card-static rounded-xl p-2.5 lg:col-span-6">
                   <div className="overflow-hidden rounded-lg bg-[#120e0c]">
                     <video
                       src={MEDIA_ASSETS.coverVideo}
@@ -344,6 +345,7 @@ export default function App() {
                       muted
                       loop
                       playsInline
+                      preload="auto"
                       className="aspect-video w-full object-cover"
                     />
                   </div>
@@ -585,7 +587,7 @@ export default function App() {
               </ScrollReveal>
 
               {/* Updated Backpack Video: https://youtu.be/X0aa-ILJ5pQ */}
-              <ScrollReveal delay={0.1} className="editorial-card overflow-hidden rounded-xl lg:col-span-7">
+              <ScrollReveal delay={0.1} className="editorial-card editorial-card-static overflow-hidden rounded-xl lg:col-span-7">
                 <div className="border-b border-[var(--border-hairline)] bg-[var(--surface-muted)] px-5 py-3.5">
                   <span className="font-mono-tabular text-xs font-bold uppercase tracking-widest text-[#8B6247] dark:text-[#F2B705]">
                     Video práctico · Paso a paso
@@ -597,10 +599,11 @@ export default function App() {
                 <div className="aspect-video w-full bg-[#1a1714]">
                   <iframe
                     className="h-full w-full"
-                    src="https://www.youtube-nocookie.com/embed/X0aa-ILJ5pQ?rel=0&modestbranding=1&iv_load_policy=3"
+                    src="https://www.youtube.com/embed/X0aa-ILJ5pQ?rel=0"
                     title="Cómo armar tu mochila de emergencia"
                     loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
                     allowFullScreen
                   />
                 </div>
@@ -613,7 +616,7 @@ export default function App() {
             </div>
 
             {/* Specialist Block: Brigadista Hermes Rodríguez (4 Native Videos + Exact Intro Copy) */}
-            <ScrollReveal delay={0.08} amount={0.05} className="editorial-card overflow-hidden rounded-2xl p-6 sm:p-8">
+            <ScrollReveal delay={0.08} amount={0.05} className="editorial-card editorial-card-static overflow-hidden rounded-2xl p-6 sm:p-8">
               <div className="mb-6 space-y-3 border-b border-[var(--border-hairline)] pb-5">
                 <div className="flex items-center gap-2 text-[#D97724]">
                   <Stethoscope className="h-5 w-5" aria-hidden="true" />
@@ -632,14 +635,12 @@ export default function App() {
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
                 <div className="overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-muted)] lg:col-span-7">
                   <div className="aspect-video w-full bg-[#1a1714]">
-                    <video
-                      key={activeHermesVideo.localVideo ?? activeHermesVideo.id}
+                    <NativeVideoPlayer
+                      key={activeHermesVideo.id}
                       src={activeHermesVideo.localVideo}
+                      driveFileId={activeHermesVideo.driveFileId}
                       poster={MEDIA_ASSETS.cap3HeaderBg}
-                      controls
-                      playsInline
-                      preload="metadata"
-                      className="h-full w-full bg-black object-contain"
+                      title={activeHermesVideo.title}
                     />
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 text-sm">
