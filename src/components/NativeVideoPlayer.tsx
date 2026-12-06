@@ -20,6 +20,7 @@ export const NativeVideoPlayer: React.FC<NativeVideoPlayerProps> = ({
 }) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const blobUrlRef = useRef<string | null>(null);
+  const cancelledRef = useRef<boolean>(false);
 
   const [mode, setMode] = useState<PlayerMode>(src ? 'native' : driveFileId ? 'drive' : 'error');
   const [activeSrc, setActiveSrc] = useState<string | undefined>(src);
@@ -34,6 +35,7 @@ export const NativeVideoPlayer: React.FC<NativeVideoPlayerProps> = ({
   };
 
   useEffect(() => {
+    cancelledRef.current = false;
     revokeBlob();
     if (src) {
       setMode('native');
@@ -50,6 +52,7 @@ export const NativeVideoPlayer: React.FC<NativeVideoPlayerProps> = ({
     }
 
     return () => {
+      cancelledRef.current = true;
       revokeBlob();
     };
   }, [src, driveFileId, retryCount]);
@@ -78,12 +81,14 @@ export const NativeVideoPlayer: React.FC<NativeVideoPlayerProps> = ({
       if (!blob || blob.size < 1024) {
         throw new Error('Empty video payload');
       }
+      if (cancelledRef.current) return;
       revokeBlob();
       const objectUrl = URL.createObjectURL(blob);
       blobUrlRef.current = objectUrl;
       setActiveSrc(objectUrl);
       setMode('blob');
     } catch {
+      if (cancelledRef.current) return;
       if (driveFileId) {
         setMode('drive');
         setIsBuffering(false);
@@ -93,6 +98,17 @@ export const NativeVideoPlayer: React.FC<NativeVideoPlayerProps> = ({
       }
     }
   };
+
+  useEffect(() => {
+    if (mode !== 'native' || !isBuffering) return;
+    const timer = window.setTimeout(() => {
+      const el = videoRef.current;
+      if (el && el.readyState < 2) {
+        void tryBlobFallback();
+      }
+    }, 6500);
+    return () => window.clearTimeout(timer);
+  }, [mode, isBuffering, activeSrc]);
 
   const handleVideoError = () => {
     if (mode === 'native') {
@@ -162,9 +178,7 @@ export const NativeVideoPlayer: React.FC<NativeVideoPlayerProps> = ({
         onWaiting={() => setIsBuffering(true)}
         onError={handleVideoError}
         className="h-full w-full bg-black object-contain"
-      >
-        {activeSrc && <source src={activeSrc} type="video/mp4" />}
-      </video>
+      />
 
       {isBuffering && (
         <div className="pointer-events-none absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 rounded-md bg-black/75 px-2.5 py-1 font-mono-tabular text-[11px] font-medium text-[#fbf4e4] backdrop-blur-sm">
