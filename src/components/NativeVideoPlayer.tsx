@@ -6,6 +6,8 @@ interface NativeVideoPlayerProps {
   driveFileId?: string;
   poster?: string;
   title: string;
+  autoPlay?: boolean;
+  onEnded?: () => void;
   className?: string;
 }
 
@@ -16,6 +18,8 @@ export const NativeVideoPlayer: React.FC<NativeVideoPlayerProps> = ({
   driveFileId,
   poster,
   title,
+  autoPlay = false,
+  onEnded,
   className = '',
 }) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -60,8 +64,13 @@ export const NativeVideoPlayer: React.FC<NativeVideoPlayerProps> = ({
   useEffect(() => {
     if ((mode === 'native' || mode === 'blob') && videoRef.current && activeSrc) {
       videoRef.current.load();
+      if (autoPlay) {
+        videoRef.current.play().catch(() => {
+          // Ignore autoplay restriction if user has not interacted yet
+        });
+      }
     }
-  }, [mode, activeSrc]);
+  }, [mode, activeSrc, autoPlay]);
 
   const tryBlobFallback = async () => {
     if (!src) {
@@ -167,6 +176,7 @@ export const NativeVideoPlayer: React.FC<NativeVideoPlayerProps> = ({
         src={activeSrc}
         poster={poster}
         controls
+        autoPlay={autoPlay}
         playsInline
         preload="auto"
         aria-label={title}
@@ -176,6 +186,7 @@ export const NativeVideoPlayer: React.FC<NativeVideoPlayerProps> = ({
         onCanPlay={() => setIsBuffering(false)}
         onPlaying={() => setIsBuffering(false)}
         onWaiting={() => setIsBuffering(true)}
+        onEnded={onEnded}
         onError={handleVideoError}
         className="h-full w-full bg-black object-contain"
       />

@@ -85,10 +85,10 @@ export const MEDIA_ASSETS = {
 } as const;
 
 export const CHAPTERS = [
-  { id: 'inicio', code: '01', label: 'Introducción y huaico 2023' },
-  { id: 'jicamarca', code: '02', label: 'Testimonios de Jicamarca' },
-  { id: 'mochila', code: '03', label: 'Especialista y mochila' },
-  { id: 'juego', code: '04', label: 'Escapa del huaico' },
+  { id: 'inicio', code: '01', label: 'Introducción' },
+  { id: 'jicamarca', code: '02', label: 'Testimonios' },
+  { id: 'mochila', code: '03', label: 'Especialista' },
+  { id: 'juego', code: '04', label: 'Prepara tu mochila' },
   { id: 'rutas', code: '05', label: 'Rutas de evacuación' },
 ] as const;
 

@@ -600,7 +600,7 @@ export const EscapeHuaicoGame: React.FC = () => {
             <span className="font-mono-tabular text-xs font-bold uppercase tracking-widest text-[#F2B705]">
               Simulador 2D · 2 fases
             </span>
-            <h3 className="text-lg font-bold leading-none">Escapa del huaico</h3>
+            <h3 className="text-lg font-bold leading-none">Prepara tu mochila</h3>
           </div>
         </div>
 
